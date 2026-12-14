@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#1B4332"/>
+
+  <!-- Outer Gorga Frame -->
+  <rect x="20" y="20" width="760" height="410" rx="12" stroke="#D97706" stroke-width="2.5" fill="none" opacity="0.65"/>
+  <rect x="32" y="32" width="736" height="386" rx="8" stroke="#FAF7F0" stroke-width="1" fill="none" opacity="0.25"/>
+
+  <!-- Ulos Woven Side Stripes -->
+  <g opacity="0.9">
+    <rect x="52" y="52" width="36" height="346" fill="#E63946"/>
+    <rect x="64" y="52" width="12" height="346" fill="#FAF7F0"/>
+    <rect x="712" y="52" width="36" height="346" fill="#E63946"/>
+    <rect x="724" y="52" width="12" height="346" fill="#FAF7F0"/>
+  </g>
+
+  <!-- Central Gorga Desa Na Ualu (8-Point Batak Compass) -->
+  <g transform="translate(400, 225)">
+    <circle r="138" fill="#0E261C" stroke="#D97706" stroke-width="3"/>
+    <circle r="118" fill="none" stroke="#FAF7F0" stroke-width="1.2" stroke-dasharray="6 6" opacity="0.5"/>
+    <circle r="92" fill="#15382A" stroke="#E63946" stroke-width="2.5"/>
+
+    <!-- 8-point geometric star -->
+    <polygon points="0,-104 20,-24 104,0 20,24 0,104 -20,24 -104,0 -20,-24" fill="#FAF7F0" opacity="0.92"/>
+    <polygon points="0,-104 20,-24 104,0 20,24 0,104 -20,24 -104,0 -20,-24" transform="rotate(45)" fill="#E63946" opacity="0.88"/>
+    <circle r="38" fill="#1B4332" stroke="#D97706" stroke-width="3"/>
+    <circle r="16" fill="#D97706"/>
+    <circle r="6" fill="#FAF7F0"/>
+
+    <!-- Symmetrical Gorga Scrolls (Simeol-eol) -->
+    <path d="M-190 -70 C-160 -110 -120 -95 -125 -55 C-130 -25 -165 -30 -155 -55" stroke="#FAF7F0" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <path d="M190 -70 C160 -110 120 -95 125 -55 C130 -25 165 -30 155 -55" stroke="#FAF7F0" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <path d="M-190 70 C-160 110 -120 95 -125 55 C-130 25 -165 30 -155 55" stroke="#D97706" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <path d="M190 70 C160 110 120 95 125 55 C130 25 165 30 155 55" stroke="#D97706" stroke-width="4" stroke-linecap="round" fill="none"/>
+  </g>
+
+  <!-- Top & Bottom Ipon-Ipon Zigzag Border -->
+  <path d="M110 66 L130 46 L150 66 L170 46 L190 66 L210 46 L230 66 M570 66 L590 46 L610 66 L630 46 L650 66 L670 46 L690 66" stroke="#D97706" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M110 384 L130 404 L150 384 L170 404 L190 384 L210 404 L230 384 M570 384 L590 404 L610 384 L630 404 L650 384 L670 404 L690 384" stroke="#D97706" stroke-width="2.5" stroke-linejoin="round"/>
+</svg>

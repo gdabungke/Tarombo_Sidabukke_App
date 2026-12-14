@@ -38,11 +38,12 @@ try {
     const personNode = {
       id,
       fullName,
+      taromboName: fullName,
       generationLevel,
       parentId,
       orderIndex,
       notes,
-      isAlive: false // Default status jika tidak ada
+      isAlive: generationLevel >= 9
     };
 
     if (varName) {

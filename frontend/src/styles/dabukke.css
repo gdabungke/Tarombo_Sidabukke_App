@@ -1,0 +1,1544 @@
+/* ============================================================================
+   DABUKKE DESIGN SYSTEM — MODERN BATAK HERITAGE
+   Typography, Card System (A–J), Button System, & Tarombo Graph Styles
+   ============================================================================ */
+
+/* Typography Classes */
+.font-editorial {
+  font-family: var(--font-editorial);
+  letter-spacing: -0.015em;
+  line-height: 1.18;
+}
+
+.font-heritage {
+  font-family: var(--font-heritage);
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+}
+
+.font-batak {
+  font-family: var(--font-batak);
+  letter-spacing: 0 !important;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+.ot-hero-title {
+  font-family: var(--font-editorial);
+  font-size: var(--text-hero);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--text-main);
+  margin: 0;
+}
+
+.ot-page-title {
+  font-family: var(--font-editorial);
+  font-size: var(--text-page);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text-main);
+  margin: 0;
+}
+
+.ot-section-title {
+  font-family: var(--font-editorial);
+  font-size: var(--text-section);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text-main);
+  margin: 0;
+}
+
+.ot-card-title {
+  font-family: var(--font-heritage);
+  font-size: var(--text-card);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text-main);
+  margin: 0;
+}
+
+/* Scroll Progress Bar */
+#ot-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-red), var(--accent-gold));
+  z-index: 99999;
+  pointer-events: none;
+}
+
+/* Live Badge */
+@keyframes otLivePing {
+  0% { transform: scale(1); opacity: 0.85; }
+  75%, 100% { transform: scale(2.3); opacity: 0; }
+}
+
+.ot-live-dot-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 10px;
+  height: 10px;
+}
+
+.ot-live-dot-ping {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--accent-red);
+  animation: otLivePing 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.ot-live-dot-core {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--accent-red);
+  position: relative;
+}
+
+/* ============================================================================
+   CARD DESIGN SYSTEM (A–J)
+   ============================================================================ */
+.ot-card-standard {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-sm);
+}
+
+.ot-card-bento {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-sm);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  transition: border-color var(--transition-fast), transform var(--transition-smooth);
+}
+
+.ot-card-bento:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.ot-card-glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.ot-card-floating {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4) var(--space-6);
+  box-shadow: var(--shadow-lg);
+}
+
+.ot-card-tilt {
+  transform-style: preserve-3d;
+}
+
+.ot-card-expandable {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-6);
+  transition: border-color var(--transition-fast);
+}
+
+.ot-card-expandable-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ot-card-expandable.open .ot-card-expandable-body {
+  grid-template-rows: 1fr;
+}
+
+.ot-card-expandable-inner {
+  overflow: hidden;
+}
+
+/* ============================================================================
+   BUTTON SYSTEM (Primary, Secondary, Tertiary, Ghost, Icon)
+   ============================================================================ */
+.ot-btn-tertiary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: var(--accent-gold-soft);
+  color: var(--accent-gold);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.ot-btn-tertiary:hover {
+  background: rgba(198, 155, 82, 0.24);
+}
+
+.ot-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.ot-btn-ghost:hover {
+  background: var(--bg-subtle);
+  color: var(--text-main);
+}
+
+/* ============================================================================
+   GORGA SECTION DIVIDER & LANDING ARCHITECTURE
+   ============================================================================ */
+.ot-gorga-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  margin: var(--space-2) 0;
+  opacity: 0.85;
+}
+
+.ot-gorga-divider-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
+}
+
+.ot-sticky-story {
+  display: grid;
+  grid-template-columns: 0.92fr 1.28fr;
+  gap: var(--space-8);
+  align-items: start;
+}
+
+.ot-sticky-left {
+  position: sticky;
+  top: 96px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: var(--space-8);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.ot-story-timeline-rail {
+  position: relative;
+  padding-left: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.ot-story-timeline-rail::before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 16px;
+  bottom: 16px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--accent-red) 0%, var(--accent-gold) 100%);
+  border-radius: 99px;
+}
+
+.ot-story-node {
+  position: relative;
+}
+
+.ot-story-node-dot {
+  position: absolute;
+  left: -36px;
+  top: 24px;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: var(--bg-card);
+  border: 2px solid var(--accent-red);
+  color: var(--accent-red);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.ot-story-node::before {
+  content: "";
+  position: absolute;
+  left: -12px;
+  top: 35px;
+  width: 12px;
+  height: 2px;
+  background: var(--accent-red);
+  opacity: 0.65;
+}
+
+.ot-bento-4 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4);
+  align-items: stretch;
+}
+
+.ot-gallery-track {
+  display: flex;
+  gap: var(--space-4);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: var(--space-3);
+  scrollbar-width: thin;
+}
+
+.ot-gallery-slide {
+  flex: 0 0 320px;
+  scroll-snap-align: start;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+.ot-bento-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-sm);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  transition: border-color var(--transition-fast), transform var(--transition-smooth);
+}
+
+.ot-bento-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.ot-stacked-media {
+  position: relative;
+  padding-bottom: 44px;
+  padding-right: 26px;
+}
+
+.ot-stacked-secondary {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 54%;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 2px solid var(--bg-card);
+  box-shadow: var(--shadow-lg);
+}
+
+.ot-stacked-secondary img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ot-landing-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: var(--space-8);
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xl);
+  padding: var(--space-8);
+  box-shadow: var(--shadow-md);
+  align-items: start;
+}
+
+/* Focus Mode Dimming on Tarombo Graph */
+.ot-graph-focus-dim {
+  opacity: 0.22 !important;
+  transition: opacity 200ms ease;
+}
+
+@media screen and (max-width: 1024px) {
+  .ot-sticky-story,
+  .ot-bento-4,
+  .ot-landing-form-grid {
+    grid-template-columns: 1fr;
+  }
+  .ot-sticky-left {
+    position: static;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .ot-landing-form-grid {
+    padding: var(--space-6);
+  }
+  .ot-gallery-slide {
+    flex: 0 0 270px;
+  }
+}
+
+/* ============================================================================
+   TAHAP 1 UI/UX ENHANCEMENTS (Autocomplete, Galeri Grid, Sejarah Progress, Print)
+   ============================================================================ */
+.ot-search-autocomplete {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  min-width: 240px;
+  max-height: 240px;
+  overflow-y: auto;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  z-index: 60;
+  display: none;
+  flex-direction: column;
+  padding: 4px;
+}
+
+.ot-search-ac-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-main);
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ot-search-ac-item:hover,
+.ot-search-ac-item:focus-visible,
+.ot-search-ac-item.active {
+  background: var(--bg-subtle);
+  outline: none;
+}
+
+.ot-zoom-pct {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 3px 0;
+  border-bottom: 1px solid var(--border-color);
+  user-select: none;
+}
+
+.ot-notif-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: var(--accent-red);
+  display: none;
+  flex-shrink: 0;
+}
+
+.ot-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+  width: 100%;
+}
+
+.ot-gallery-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.ot-gallery-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+}
+
+.btn-gal-mode {
+  height: 28px;
+  padding: 0 11px;
+  border: none;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.btn-gal-mode:hover {
+  color: var(--text-main);
+}
+
+.btn-gal-mode.active {
+  background: var(--bg-card);
+  color: var(--accent-red);
+  box-shadow: var(--shadow-sm);
+}
+
+.ot-gallery-thumb-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: var(--bg-subtle);
+  overflow: hidden;
+}
+
+.ot-gallery-thumb-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ot-gallery-cat-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 9999px;
+  background: var(--bg-elevated);
+  color: var(--text-main);
+  border: 1px solid var(--border-strong);
+}
+
+.ot-gallery-card-body {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.ot-gallery-card-body h4 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-main);
+  line-height: 1.35;
+}
+
+.ot-gallery-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.ot-gallery-card-foot {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.ot-sejarah-progress-track {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--border-color);
+  z-index: 5;
+}
+
+.ot-sejarah-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent-red), var(--accent-gold));
+  transition: width 80ms linear;
+}
+
+.ot-sortable-th {
+  cursor: pointer;
+  user-select: none;
+}
+
+.ot-sortable-th:hover {
+  color: var(--accent-red);
+}
+
+body[data-active-view="view-tree"] .ot-electron-showcase,
+body[data-active-view="view-gallery"] .ot-electron-showcase,
+body[data-active-view="view-settings"] .ot-electron-showcase {
+  display: none !important;
+}
+
+@media print {
+  .ot-header,
+  .ot-header-bar,
+  .ot-mobile-nav,
+  .ot-electron-showcase,
+  .ot-toolbar,
+  .ot-tree-toolbar,
+  .ot-branch-quickbar,
+  .ot-tree-controls-dock,
+  .ot-zoom-dock,
+  .ot-tree-zoom-dock,
+  .ot-tree-bottom-dock,
+  .ot-tree-minimap,
+  .ot-tree-tour-card,
+  .ot-footer,
+  #ot-scroll-progress,
+  #btn-back-to-top,
+  #btn-open-shortcuts,
+  #modal-shortcuts,
+  #btn-open-author-info,
+  #ot-drawer-backdrop,
+  #ot-mobile-drawer,
+  #tarombo-toast-container {
+    display: none !important;
+  }
+  body,
+  .ot-shell,
+  .ot-main-column,
+  .app-viewport,
+  .app-main-section,
+  .ot-tree-canvas {
+    background: #ffffff !important;
+    color: #000000 !important;
+    overflow: visible !important;
+    height: auto !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+  .ot-card,
+  .ot-table-card,
+  .ot-kpi-card {
+    box-shadow: none !important;
+    border-color: #cccccc !important;
+    break-inside: avoid;
+  }
+}
+
+/* ============================================================================
+   TAHAP 2 UI/UX ENHANCEMENTS (Back-to-Top, Tree Actions, Partuturon Modal)
+   ============================================================================ */
+.ot-back-to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 42px;
+  height: 42px;
+  border-radius: 9999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text-main);
+  box-shadow: var(--shadow-lg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 90;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition: opacity 0.22s ease, transform 0.22s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.ot-back-to-top.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.ot-back-to-top:hover {
+  border-color: var(--accent-red);
+  color: var(--accent-red);
+}
+
+@media screen and (max-width: 768px) {
+  .ot-back-to-top {
+    right: 16px;
+    bottom: 82px;
+  }
+}
+
+.ot-tree-action-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ot-partuturon-grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 10px;
+  align-items: end;
+}
+
+@media screen and (max-width: 600px) {
+  .ot-partuturon-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ot-partuturon-result {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ot-partuturon-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent-red);
+  background: var(--accent-red-soft);
+  padding: 4px 10px;
+  border-radius: 9999px;
+  align-self: flex-start;
+}
+
+.ot-partuturon-paths {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  border-top: 1px solid var(--border-color);
+  padding-top: 10px;
+}
+
+@media screen and (max-width: 600px) {
+  .ot-partuturon-paths {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ot-partuturon-path {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+/* ============================================================================
+   TAHAP 3 UI/UX ENHANCEMENTS (Huta Bars, Spotlight, Shortcuts, Focus, Sticky)
+   ============================================================================ */
+:focus-visible {
+  outline: 2px solid var(--accent-red);
+  outline-offset: 2px;
+}
+
+.ot-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.ot-dash-huta-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.ot-dash-huta-row:hover {
+  background: var(--bg-subtle);
+  border-color: var(--border-color);
+}
+
+.ot-spotlight-card {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ot-shortcut-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ot-shortcut-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: var(--bg-subtle);
+  font-size: 12.5px;
+  color: var(--text-main);
+}
+
+.ot-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent-red);
+  box-shadow: 0 1px 0 var(--border-color);
+}
+
+/* SVG Tree Node Keyboard Focus Styling */
+g.node:focus-visible,
+g.node-bottom-btn:focus-visible {
+  outline: none;
+}
+
+g.node:focus-visible rect.node-card {
+  stroke: var(--accent-red) !important;
+  stroke-width: 2.5px !important;
+}
+
+g.node-bottom-btn:focus-visible rect.toggle-pill-bg {
+  stroke: var(--accent-red) !important;
+  stroke-width: 2.5px !important;
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  .ot-live-dot-ping,
+  .gh-commit-pulse,
+  .gh-dot-orbit {
+    animation: none !important;
+  }
+
+  .ot-card-bento,
+  .ot-bento-card,
+  .ot-gallery-card,
+  .ot-card-expandable-body,
+  .ot-back-to-top,
+  .ot-sejarah-progress-fill,
+  .ot-graph-focus-dim {
+    transition: none !important;
+  }
+
+  .ot-card-bento:hover,
+  .ot-bento-card:hover,
+  .ot-gallery-card:hover {
+    transform: none !important;
+  }
+}
+
+/* ============================================================================
+   20 PENINGKATAN UI/UX — STYLES
+   ============================================================================ */
+
+/* 1. Minimap Navigasi Kanvas */
+.ot-tree-minimap {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  width: 164px;
+  height: 108px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  box-shadow: var(--shadow-md);
+  z-index: 25;
+  overflow: hidden;
+  cursor: crosshair;
+}
+
+.ot-minimap-header {
+  position: absolute;
+  top: 4px;
+  left: 8px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  pointer-events: none;
+  z-index: 2;
+}
+
+#ot-minimap-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#ot-minimap-viewport {
+  fill: rgba(157, 41, 41, 0.14);
+  stroke: var(--accent-red);
+  stroke-width: 1.5px;
+  rx: 3px;
+}
+
+@media screen and (max-width: 768px) {
+  .ot-tree-minimap {
+    display: none;
+  }
+}
+
+/* 2. Mode Layar Penuh (Fullscreen) Kanvas */
+.ot-canvas-fullscreen,
+#container-tree-graphic:fullscreen {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  max-height: none !important;
+  border-radius: 0 !important;
+  z-index: 9990 !important;
+  background: var(--bg-primary) !important;
+}
+
+/* 3. Pembedaan Jalur Leluhur vs Keturunan */
+path.link.ot-link-ancestor {
+  stroke: var(--accent-gold) !important;
+  stroke-width: 3px !important;
+  opacity: 1 !important;
+}
+
+path.link.ot-link-descendant {
+  stroke: var(--accent-red) !important;
+  stroke-width: 3px !important;
+  opacity: 1 !important;
+}
+
+/* 4. Quick Action Mini pada Node Aktif */
+.node-quick-actions {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease;
+}
+
+g.node:hover .node-quick-actions,
+g.node:focus-within .node-quick-actions,
+g.node:focus .node-quick-actions {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.node-qa-btn {
+  cursor: pointer;
+}
+
+.node-qa-btn rect {
+  fill: var(--bg-elevated);
+  stroke: var(--border-strong);
+  stroke-width: 1px;
+  transition: fill 140ms ease, stroke 140ms ease;
+}
+
+.node-qa-btn:hover rect {
+  fill: var(--accent-red);
+  stroke: var(--accent-red);
+}
+
+.node-qa-btn text {
+  fill: var(--text-main);
+  font-size: 9.5px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.node-qa-btn:hover text {
+  fill: #ffffff;
+}
+
+/* 5. Search Multi-Match Nav */
+.ot-search-match-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-color);
+  border-radius: 9999px;
+  padding: 2px 6px;
+  height: 30px;
+}
+
+.ot-search-match-nav button {
+  background: transparent;
+  border: none;
+  color: var(--text-main);
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+}
+
+.ot-search-match-nav button:hover {
+  background: var(--bg-subtle);
+  color: var(--accent-red);
+}
+
+#ot-search-match-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 0 4px;
+}
+
+/* 6 & 7. Searchable Combobox & Visual LCA Diagram di Partuturon */
+.ot-lca-diagram {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--bg-card);
+  border: 1px dashed var(--border-strong);
+  border-radius: 10px;
+  margin-top: 4px;
+}
+
+.ot-lca-node {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: var(--bg-subtle);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ot-lca-node.is-hub {
+  background: var(--accent-red-soft);
+  color: var(--accent-red);
+  border: 1px solid rgba(157, 41, 41, 0.25);
+}
+
+.ot-lca-arrow {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+/* 8. Navigasi Keluarga Inti di Modal Detail */
+.ot-family-links,
+.ot-detail-family-links {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-color);
+}
+
+.ot-family-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ot-family-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+  color: var(--text-main);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease;
+}
+
+.ot-family-chip:hover {
+  border-color: var(--accent-red);
+  color: var(--accent-red);
+}
+
+.ot-family-chip-role {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* 11. Skeleton Shimmer Loading State */
+@keyframes otShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.ot-skeleton {
+  color: transparent !important;
+  border-radius: 8px;
+  min-width: 56px;
+  min-height: 28px;
+  display: inline-block;
+  background: linear-gradient(90deg, var(--bg-subtle) 25%, var(--border-color) 50%, var(--bg-subtle) 75%);
+  background-size: 200% 100%;
+  animation: otShimmer 1.3s infinite linear;
+  user-select: none;
+}
+
+/* 12. Empty State Informatif */
+.ot-empty-state {
+  padding: 36px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-card);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+}
+
+/* 13. Command Palette Global (Cmd/Ctrl + K) */
+.ot-cmd-box,
+.ot-cmd-palette-box {
+  max-width: 540px !important;
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+.ot-cmd-input-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.ot-cmd-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--text-main);
+  font-size: 14px;
+  outline: none;
+}
+
+.ot-cmd-list {
+  max-height: 340px;
+  overflow-y: auto;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ot-cmd-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-main);
+  text-align: left;
+  cursor: pointer;
+}
+
+.ot-cmd-item:hover,
+.ot-cmd-item.active {
+  background: var(--bg-subtle);
+}
+
+.ot-cmd-item-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.ot-cmd-item-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.ot-cmd-item-tag,
+.ot-cmd-badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 9999px;
+  background: var(--accent-red-soft);
+  color: var(--accent-red);
+  flex-shrink: 0;
+}
+
+/* 14. Lompat Babak Turiturian */
+.ot-babak-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.ot-babak-pill {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 9999px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+
+.ot-babak-pill:hover,
+.ot-babak-pill.active {
+  background: var(--accent-red);
+  border-color: var(--accent-red);
+  color: #ffffff;
+}
+
+/* 15. Validasi Real-Time Pangidoan */
+.ot-field-hint {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.ot-field-hint.is-valid {
+  color: var(--accent-emerald);
+}
+
+.ot-field-hint.is-invalid {
+  color: var(--accent-red);
+}
+
+/* 16. Lightbox Zoom & Navigasi */
+.ot-gp-stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  margin-bottom: 12px;
+  background: var(--bg-subtle);
+}
+
+.ot-gp-stage img {
+  display: block;
+  transition: transform 0.25s ease;
+  cursor: zoom-in;
+}
+
+.ot-gp-stage img.is-zoomed {
+  transform: scale(1.65);
+  cursor: zoom-out;
+}
+
+.ot-gp-counter {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  border: 1px solid var(--border-color);
+}
+
+.ot-gp-nav-btn,
+.ot-gp-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  border: 1px solid var(--border-strong);
+  background: var(--glass-bg);
+  color: var(--text-main);
+  font-size: 18px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+}
+
+.ot-gp-prev {
+  left: 12px;
+}
+
+.ot-gp-next {
+  right: 12px;
+}
+
+.ot-gp-nav-btn:hover,
+.ot-gp-nav:hover {
+  border-color: var(--accent-red);
+  color: var(--accent-red);
+}
+
+/* 17. Dropzone Upload Gambar */
+.ot-gal-dropzone,
+.ot-dropzone {
+  border: 1.5px dashed var(--border-strong);
+  border-radius: 10px;
+  padding: 12px;
+  background: var(--bg-subtle);
+  text-align: center;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.ot-gal-dropzone.dragover,
+.ot-dropzone.dragover {
+  border-color: var(--accent-red);
+  background: var(--accent-red-soft);
+}
+
+.ot-dropzone-hint {
+  margin: 0 0 8px 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.ot-dropzone-meta {
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-emerald);
+}
+
+/* 18. Sticky Table Scroll */
+.ot-table-scroll {
+  max-height: 560px;
+  overflow-y: auto;
+}
+
+/* 19. Bottom Sheet & Safe-Area Mobile */
+@media screen and (max-width: 640px) {
+  .modal-backdrop-blur {
+    align-items: flex-end !important;
+    padding: 0 !important;
+  }
+
+  .modal-box-animated {
+    width: 100% !important;
+    max-width: 100% !important;
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+    border-top-left-radius: 18px !important;
+    border-top-right-radius: 18px !important;
+    max-height: 88vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .ot-mobile-nav {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+/* 20. Onboarding Tour 3 Langkah */
+.ot-tour-popover {
+  position: fixed;
+  z-index: 9995;
+  width: 300px;
+  max-width: calc(100vw - 24px);
+  background: var(--bg-elevated);
+  border: 1px solid var(--accent-red);
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: var(--shadow-lg);
+}
+
+.ot-tour-step {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--accent-red);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.ot-tour-title {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: var(--text-main);
+}
+
+.ot-tour-desc {
+  margin: 0 0 12px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.ot-tour-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.ot-tree-tour-card {
+  position: absolute;
+  bottom: 72px;
+  left: 16px;
+  z-index: 9995;
+  width: 300px;
+  max-width: calc(100vw - 24px);
+  background: var(--bg-elevated);
+  border: 1px solid var(--accent-red);
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Avatar Inisial Tokoh di Modal Detail */
+.ot-detail-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heritage);
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--accent-red);
+  flex-shrink: 0;
+  letter-spacing: 0.04em;
+}
+
+/* Clickable Breadcrumb Jalur Leluhur */
+.ot-breadcrumb-link {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font-size: inherit;
+  font-weight: 600;
+  color: var(--accent-red);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ot-breadcrumb-link:hover {
+  opacity: 0.8;
+}
+
+/* Mode Aksesibilitas Natua-tua (Teks Besar & Kontras Tinggi) */
+body[data-a11y="elder"] {
+  font-size: 16.5px;
+}
+
+body[data-a11y="elder"] .ot-page-title {
+  font-size: 28px;
+}
+
+body[data-a11y="elder"] .ot-page-subtitle,
+body[data-a11y="elder"] .ot-kpi-note,
+body[data-a11y="elder"] .ot-table td,
+body[data-a11y="elder"] .ot-table th {
+  font-size: 14.5px;
+}
+
+body[data-a11y="elder"] .ot-btn-primary,
+body[data-a11y="elder"] .ot-btn-secondary,
+body[data-a11y="elder"] .ot-input,
+body[data-a11y="elder"] .ot-select {
+  min-height: 40px;
+  font-size: 14.5px;
+}
+
+
+
+
+

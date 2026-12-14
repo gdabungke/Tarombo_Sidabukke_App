@@ -1,140 +1,213 @@
 /**
  * FUNGSI KODE: listRenderer.ts
- * Visualisasi Silsilah Mode Daftar Hirarki (Indented List)
- * Versi Bersih: Merender data langsung ke container-tree-list
+ * Visualisasi Silsilah Mode Daftar Hirarki Bergaya GitHub Branch Rail
+ * Overthinker Web UI Architect: Kartu bersih, Aksara Batak, & branch color rail
  */
+import gsap from "gsap";
+import { prefersReducedMotion } from "./motion.js";
+import { escapeHtml, findBranchNodeRecursive, fetchGenealogyTreeData, fuzzyBatakMatch, pruneByMaxGen } from "./config.js";
 import { openModalFromRenderer, openAddChildModalFromRenderer } from "./modalHelper.js";
+import { showToast } from "./toast.js";
+import { t } from "./i18n.js";
 
-export async function renderGenealogyList(containerSelector: string, branchFilter?: string) {
+function getBranchColorAndLabel(branchKey: string): { color: string; label: string } {
+  const lower = branchKey.toLowerCase();
+  if (lower.includes("dukit talun")) return { color: "#9D2929", label: "op-dukit-talun" };
+  if (lower.includes("marsait lipan") || lower.includes("guru marsait")) return { color: "#C69B52", label: "op-marsait-lipan" };
+  if (lower.includes("ni unggul")) return { color: "#3B5B75", label: "op-ni-unggul" };
+  return { color: "#171717", label: "bona" };
+}
+
+export async function renderGenealogyList(
+  containerSelector: string,
+  branchFilter?: string,
+  maxGenFilter?: number,
+  statusFilter: "all" | "alive" | "deceased" = "all"
+) {
   const container = document.querySelector(containerSelector) as HTMLElement;
   if (!container) return;
-  
-  container.innerHTML = `<div style="text-align: center; color: var(--text-muted); padding: 40px;">Mamillit data silsilah (Memuat daftar)...</div>`;
+
+  container.innerHTML = `<div class="ot-card" style="text-align: center; color: var(--text-muted); padding: 40px;">${t("Mamillit data silsilah...", "Memuat daftar silsilah...")}</div>`;
 
   try {
-  let rootData;
+    const fetched = await fetchGenealogyTreeData();
+    let rootData = fetched.rootData;
 
-  // Cek apakah aplikasi sedang berjalan di GitHub Pages atau di localhost
-  const isGitHubPages = window.location.hostname.includes("github.io");
+    if (!rootData) {
+      container.innerHTML = `<div class="ot-card" style="text-align: center; color: var(--text-muted); padding: 40px;">Data silsilah kosong.</div>`;
+      return;
+    }
 
-  if (isGitHubPages) {
-    // 1. Opsi saat online di GitHub Pages (mengambil seed.json statis dari public)
-    console.log("Memuat data tabel statis dari seed.json untuk GitHub Pages...");
-    
-    // Menggunakan BASE_URL Vite agar jalurnya akurat dan tidak 404 di GitHub Pages
-    const jsonUrl = `${import.meta.env.BASE_URL}seed.json`;
-    const res = await fetch(jsonUrl);
-    
-    if (!res.ok) throw new Error(`Gagal memuat file dari ${jsonUrl}`);
-    const json = await res.json();
-    rootData = Array.isArray(json) ? buildHierarchy(json) : json.data || json;
-  } else {
-    // 2. Opsi saat berjalan di komputer lokal (mengambil dari backend SQL/Prisma)
-    console.log("Memuat data tabel dari backend lokal...");
-    const res = await fetch("http://localhost:5001/api/genealogy/tree");
-    if (!res.ok) throw new Error("Gagal memuat data dari server lokal");
-    const json = await res.json();
-    rootData = json.data;
-  }
-
-  if (!rootData) {
-    container.innerHTML = `<div style="text-align: center; color: var(--text-muted); padding: 40px;">Data silsilah kosong.</div>`;
-    return;
-  }
-
-    // Filter Cabang Ompu jika dipilih
+    let branchRootName = "";
     if (branchFilter && branchFilter.trim() !== "") {
-      const match = (rootData.children || []).find((c: any) => c.fullName.includes(branchFilter));
+      const match = findBranchNodeRecursive(rootData, branchFilter);
       if (match) {
-        rootData = { ...rootData, children: [match] };
+        rootData = match;
+        branchRootName = match.fullName || branchFilter;
       }
     }
 
-    const crownSvg = `
-      <svg style="width: 14px; height: 14px; color: #fbbf24; flex-shrink: 0;" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M3 18h18l-2-11-5 5-2-7-2 7-5-5-2 11z"></path>
-      </svg>
-    `;
+    if (maxGenFilter && maxGenFilter > 0) {
+      rootData = pruneByMaxGen(rootData, maxGenFilter);
+    }
 
-    const branchSvg = `
-      <svg style="width: 13px; height: 13px; color: var(--accent-red); flex-shrink: 0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="6" y1="3" x2="6" y2="15"></line>
-        <circle cx="18" cy="6" r="3"></circle>
-        <circle cx="6" cy="18" r="3"></circle>
-        <path d="M18 9a9 9 0 0 1-9 9"></path>
-      </svg>
-    `;
-
-    function buildListHtml(node: any, depth = 0): string {
+    function buildListHtml(node: any, depth = 0, inheritedBranchName = "", lineagePath: string[] = []): string {
       const isAlive = Boolean(node.isAlive);
       const statusLabel = isAlive ? "Mangolu" : "Marujung Ngolu";
-      const badgeBg = isAlive ? "rgba(16, 185, 129, 0.15)" : "rgba(107, 114, 128, 0.2)";
-      const badgeColor = isAlive ? "#34d399" : "#9ca3af";
-      const borderBadge = isAlive ? "rgba(16, 185, 129, 0.3)" : "rgba(107, 114, 128, 0.3)";
-      const spouse = node.spouseInfo && node.spouseInfo.trim() !== "" ? node.spouseInfo : "(Belum diisi)";
-      const origin = node.originVillage && node.originVillage.trim() !== "" ? node.originVillage : "(Belum diisi)";
-      const indent = depth * 24;
-      
+      const badgeBg = isAlive ? "rgba(45, 106, 79, 0.14)" : "rgba(107, 114, 128, 0.14)";
+      const badgeColor = isAlive ? "var(--accent-emerald)" : "var(--text-muted)";
+      const spouse = node.spouseInfo && node.spouseInfo.trim() !== "" ? escapeHtml(node.spouseInfo) : "Ndang disurat dope";
+      const origin = node.originVillage && node.originVillage.trim() !== "" ? escapeHtml(node.originVillage) : "Ndang disurat dope";
+      const indent = Math.min(depth * 24, 120);
+
+      const branchOwner = inheritedBranchName ? inheritedBranchName : (depth === 1 ? (node.fullName || "") : "");
+      const branch = getBranchColorAndLabel(branchOwner);
+      const currentPath = [...lineagePath, node.fullName || "Tanpa Nama"];
+
       const children = node.children || node._children || [];
       const hasChildren = children.length > 0;
 
       let html = `
-        <div class="list-member-item" 
-          data-id="${node.id || ''}" 
-          data-name="${node.fullName || 'Tanpa Nama'}" 
-          data-alias="${node.taromboName || ''}" 
-          data-alive="${isAlive}" 
-          data-gen="${node.generationLevel || depth + 1}" 
-          data-spouse="${node.spouseInfo || ''}" 
-          data-origin="${node.originVillage || ''}" 
-          data-notes="${node.notes || ''}" 
-          style="margin-left: ${indent}px; margin-bottom: 8px; background: var(--bg-card); border: 1px solid var(--border-color); border-left: 3px solid ${depth === 0 ? 'var(--accent-red)' : '#4b5563'}; border-radius: 6px; padding: 10px 14px; cursor: pointer; transition: transform 0.15s ease, border-color 0.15s ease;">
-          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
-            <div style="display: flex; align-items: center; gap: 8px;">
-              ${depth === 0 ? crownSvg : branchSvg}
-              <strong style="color: var(--text-main); font-size: 13px;">${node.fullName || 'Tanpa Nama'}</strong>
-              ${node.taromboName && node.taromboName !== node.fullName ? `<small style="color: var(--text-muted); font-size: 11px;">(${node.taromboName})</small>` : ''}
+        <div class="ot-list-card list-member-item"
+          role="button"
+          tabindex="0"
+          aria-label="Lihat detail ${escapeHtml(node.fullName || "Tanpa Nama")}"
+          data-id="${escapeHtml(node.id || "")}"
+          data-name="${escapeHtml(node.fullName || "Tanpa Nama")}"
+          data-alias="${escapeHtml(node.taromboName || "")}"
+          data-alive="${isAlive}"
+          data-gen="${escapeHtml(String(node.generationLevel || depth + 1))}"
+          data-spouse="${escapeHtml(node.spouseInfo || "")}"
+          data-origin="${escapeHtml(node.originVillage || "")}"
+          data-notes="${escapeHtml(node.notes || "")}"
+          style="margin-left: ${indent}px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+              <span style="width: 9px; height: 9px; border-radius: 9999px; background: ${isAlive ? "var(--bg-card)" : branch.color}; border: 2px solid ${branch.color}; flex-shrink: 0;"></span>
+              <strong style="color: var(--text-main); font-size: 13.5px; font-weight: 600;">${escapeHtml(node.fullName || "Tanpa Nama")}</strong>
+              ${
+                node.taromboName && node.taromboName !== node.fullName
+                  ? `<small style="color: var(--text-muted); font-size: 11.5px;">(${escapeHtml(node.taromboName)})</small>`
+                  : ""
+              }
+              <span style="font-family: var(--font-mono); font-size: 10.5px; color: ${branch.color}; background: var(--bg-subtle); padding: 2px 7px; border-radius: 6px; border: 1px solid var(--border-color);">${branch.label}</span>
             </div>
-            <div style="display: flex; align-items: center; gap: 8px;">
+
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <span style="font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 11px; font-weight: 600; color: var(--text-muted);">G${escapeHtml(String(node.generationLevel || depth + 1))}</span>
+              <button type="button" class="ot-btn-secondary btn-list-focus-tree" data-focus-name="${escapeHtml(node.fullName || "")}" title="Lacak di Bagan" style="height: 26px; padding: 0 8px; font-size: 11px;">
+                Lacak
+              </button>
+              <button type="button" class="ot-btn-secondary btn-list-copy-tutur" data-tutur="${escapeHtml(currentPath.join(" → "))}" title="Salin alur tutur" style="height: 26px; padding: 0 8px; font-size: 11px;">
+                Salin Tutur
+              </button>
               ${
                 !hasChildren
-                  ? `<button type="button" class="btn-list-add-child" data-parent-id="${node.id || ''}" data-parent-name="${node.fullName || 'Tanpa Nama'}" data-gen="${node.generationLevel || depth + 1}" title="+ Tambah Anak Baru" style="display: flex; align-items: center; justify-content: center; gap: 4px; background: #059669; color: #fff; border: none; padding: 3px 8px; border-radius: 4px; font-size: 10px; font-weight: 600; cursor: pointer;">
-                      <svg style="width: 11px; height: 11px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg> Anak
+                  ? `<button type="button" class="ot-btn-primary btn-list-add-child" data-parent-id="${escapeHtml(node.id || "")}" data-parent-name="${escapeHtml(node.fullName || "Tanpa Nama")}" data-gen="${escapeHtml(String(node.generationLevel || depth + 1))}" style="height: 26px; padding: 0 9px; font-size: 11px; background: var(--accent-emerald);">
+                      + Anak
                     </button>`
-                  : `<span style="font-size: 10px; color: var(--text-muted); background: rgba(255,255,255,0.05); padding: 2px 6px; border-radius: 4px;">${children.length} Cabang</span>`
+                  : `<span style="font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); background: var(--bg-subtle); padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border-color);">${children.length} cabang</span>`
               }
-              <span style="font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 4px; background: ${badgeBg}; color: ${badgeColor}; border: 1px solid ${borderBadge}; white-space: nowrap;">
+              <span style="font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 99px; background: ${badgeBg}; color: ${badgeColor}; white-space: nowrap;">
                 ${statusLabel}
               </span>
             </div>
           </div>
-          <div style="margin-top: 6px; display: flex; gap: 16px; font-size: 11px; color: var(--text-muted); flex-wrap: wrap;">
-            <span>Sundut Ke-${node.generationLevel || depth + 1}</span>
-            <span>Parripean: <em style="color: var(--text-main); font-style: normal;">${spouse}</em></span>
-            <span>Huta: <em style="color: var(--text-main); font-style: normal;">${origin}</em></span>
+
+          <div style="margin-top: 8px; display: flex; gap: 18px; font-size: 12px; color: var(--text-muted); flex-wrap: wrap; padding-left: 19px;">
+            <span>Parripean: <strong style="color: var(--text-secondary); font-weight: 500;">${spouse}</strong></span>
+            <span>Huta: <strong style="color: var(--text-secondary); font-weight: 500;">${origin}</strong></span>
           </div>
         </div>
       `;
 
       for (const child of children) {
-        html += buildListHtml(child, depth + 1);
+        html += buildListHtml(child, depth + 1, branchOwner, currentPath);
       }
 
       return html;
     }
 
+    const listBodyHtml = buildListHtml(rootData, 0, branchRootName, []);
     container.innerHTML = `
-      <div id="list-tree-content" style="display: flex; flex-direction: column; width: 100%;">
-        ${buildListHtml(rootData, 0)}
+      <div class="ot-toolbar" style="margin-bottom: 12px; padding: 10px 14px;">
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <input id="ot-list-search-input" type="text" class="ot-input" style="height: 34px; width: 220px;" placeholder="Filter goar / huta..." aria-label="Filter nama atau huta tokoh" />
+          <select id="ot-list-status-filter" class="ot-select" style="height: 34px;" aria-label="Filter status tokoh">
+            <option value="all"${statusFilter === "all" ? " selected" : ""}>${t("Sude Status", "Semua Status")}</option>
+            <option value="alive"${statusFilter === "alive" ? " selected" : ""}>${t("Mangolu", "Hidup")}</option>
+            <option value="deceased"${statusFilter === "deceased" ? " selected" : ""}>${t("Marujung Ngolu", "Wafat")}</option>
+          </select>
+        </div>
+        <span id="ot-list-count" class="ot-status-badge" style="font-family: var(--font-mono);"></span>
+      </div>
+      <div id="ot-list-animated" style="display: flex; flex-direction: column; gap: 10px; width: 100%;">
+        ${listBodyHtml}
+        <div id="ot-list-empty" class="ot-card" style="display: none; text-align: center; padding: 32px 20px; gap: 12px; align-items: center;">
+          <p style="margin: 0; font-size: 13px; color: var(--text-muted);">${t("Ndang adong tokoh na hombar tu filter.", "Tidak ada tokoh yang cocok dengan filter.")}</p>
+          <button id="btn-list-reset-filter" type="button" class="ot-btn-secondary" style="height: 32px; padding: 0 14px; font-size: 12px;">Reset Filter</button>
+        </div>
       </div>
     `;
 
-    // 1. Klik baris membuka modal detail tokoh lewat helper
+    const listCards = container.querySelectorAll("#ot-list-animated .ot-list-card");
+    const emptyCard = container.querySelector("#ot-list-empty") as HTMLElement | null;
+    const countBadge = container.querySelector("#ot-list-count") as HTMLElement | null;
+    const updateListCount = (visible: number, total: number) => {
+      if (countBadge) countBadge.textContent = `${visible} / ${total} Tokoh`;
+      if (emptyCard) emptyCard.style.display = visible === 0 ? "flex" : "none";
+    };
+    updateListCount(listCards.length, listCards.length);
+
+    const applyListFilter = () => {
+      const q = ((container.querySelector("#ot-list-search-input") as HTMLInputElement)?.value || "").trim().toLowerCase();
+      const statusVal = (container.querySelector("#ot-list-status-filter") as HTMLSelectElement)?.value || "all";
+      let visible = 0;
+      listCards.forEach((card) => {
+        const el = card as HTMLElement;
+        const name = el.getAttribute("data-name") || "";
+        const alias = el.getAttribute("data-alias") || "";
+        const origin = el.getAttribute("data-origin") || "";
+        const isAlive = el.getAttribute("data-alive") === "true";
+        const matchQ = !q || fuzzyBatakMatch(`${name} ${alias} ${origin}`, q);
+        const matchS = statusVal === "all" || (statusVal === "alive" ? isAlive : !isAlive);
+        const show = matchQ && matchS;
+        el.style.display = show ? "" : "none";
+        if (show) visible += 1;
+      });
+      updateListCount(visible, listCards.length);
+    };
+
+    container.querySelector("#ot-list-search-input")?.addEventListener("input", applyListFilter);
+    container.querySelector("#ot-list-status-filter")?.addEventListener("change", (e) => {
+      const val = (e.target as HTMLSelectElement).value;
+      const masterStatus = document.getElementById("master-status-filter") as HTMLSelectElement | null;
+      if (masterStatus && masterStatus.value !== val) {
+        masterStatus.value = val;
+      }
+      applyListFilter();
+    });
+    if (statusFilter !== "all") applyListFilter();
+    container.querySelector("#btn-list-reset-filter")?.addEventListener("click", () => {
+      const searchEl = container.querySelector("#ot-list-search-input") as HTMLInputElement | null;
+      const statusEl = container.querySelector("#ot-list-status-filter") as HTMLSelectElement | null;
+      const masterStatus = document.getElementById("master-status-filter") as HTMLSelectElement | null;
+      if (searchEl) searchEl.value = "";
+      if (statusEl) statusEl.value = "all";
+      if (masterStatus) masterStatus.value = "all";
+      applyListFilter();
+    });
+
+    if (!prefersReducedMotion()) {
+      gsap.fromTo(
+        listCards,
+        { x: -18, opacity: 0 },
+        { x: 0, opacity: 1, duration: 0.42, stagger: 0.035, ease: "power2.out", clearProps: "transform,opacity" }
+      );
+    }
+
     container.querySelectorAll(".list-member-item").forEach((el) => {
-      el.addEventListener("click", (e) => {
-        const target = e.target as HTMLElement;
-        if (target.closest(".btn-list-add-child")) return;
-        
+      const openDetailFromCard = () => {
         const item = {
           id: el.getAttribute("data-id"),
           fullName: el.getAttribute("data-name"),
@@ -146,10 +219,53 @@ export async function renderGenealogyList(containerSelector: string, branchFilte
           notes: el.getAttribute("data-notes"),
         };
         openModalFromRenderer(item);
+      };
+      el.addEventListener("click", (e) => {
+        const target = e.target as HTMLElement;
+        if (target.closest(".btn-list-add-child, .btn-list-copy-tutur, .btn-list-focus-tree")) return;
+        openDetailFromCard();
+      });
+      el.addEventListener("keydown", (e: Event) => {
+        const ke = e as KeyboardEvent;
+        if (ke.key !== "Enter" && ke.key !== " ") return;
+        const target = ke.target as HTMLElement;
+        if (target.closest("button")) return;
+        ke.preventDefault();
+        openDetailFromCard();
       });
     });
 
-    // 2. Klik tombol hijau membuka modal tambah anak lewat helper
+    container.querySelectorAll(".btn-list-focus-tree").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        const name = btn.getAttribute("data-focus-name") || "";
+        if (name) {
+          window.dispatchEvent(new CustomEvent("tarombo:focus-member", { detail: name }));
+        }
+      });
+    });
+
+    container.querySelectorAll(".btn-list-copy-tutur").forEach((btn) => {
+      btn.addEventListener("click", async (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        const pathText = btn.getAttribute("data-tutur") || "";
+        if (!pathText) return;
+        try {
+          await navigator.clipboard.writeText(pathText);
+          const original = btn.textContent;
+          btn.textContent = "Tersalin ✓";
+          showToast("Alur tutur disalin ke clipboard.", "success");
+          setTimeout(() => {
+            btn.textContent = original || "Salin Tutur";
+          }, 1800);
+        } catch {
+          showToast("Gagal menyalin ke clipboard.", "error");
+        }
+      });
+    });
+
     container.querySelectorAll(".btn-list-add-child").forEach((btn) => {
       btn.addEventListener("click", (e) => {
         e.stopPropagation();
@@ -160,38 +276,8 @@ export async function renderGenealogyList(containerSelector: string, branchFilte
         openAddChildModalFromRenderer({ id: parentId, fullName: parentName }, currentGen);
       });
     });
-
   } catch (err) {
     console.error("Gagal memuat daftar silsilah:", err);
-    container.innerHTML = `<div style="text-align: center; color: #f87171; padding: 40px;">Gagal memuat daftar silsilah.</div>`;
+    container.innerHTML = `<div class="ot-card" style="text-align: center; color: var(--accent-red); padding: 40px;">Gagal memuat daftar silsilah.</div>`;
   }
-}
-
-/**
- * Fungsi untuk mengubah data array datar dari seed.json 
- * menjadi struktur hierarki (parent-child)
- */
-function buildHierarchy(flatData: any[]) {
-  const map = new Map();
-  let root = null;
-
-  flatData.forEach((item) => {
-    map.set(item.id, { ...item, children: [] });
-  });
-
-  flatData.forEach((item) => {
-    const node = map.get(item.id);
-    const parentId = item.parentIdRaw || item.parentId;
-    
-    if (parentId) {
-      const parent = map.get(parentId);
-      if (parent) {
-        parent.children.push(node);
-      }
-    } else {
-      root = node;
-    }
-  });
-
-  return root;
 }

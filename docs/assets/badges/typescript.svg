@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="28" viewBox="0 0 128 28" role="img" aria-label="TypeScript: 5.x">
+  <rect width="88" height="28" rx="4" fill="#171717"/>
+  <rect x="84" width="44" height="28" rx="4" fill="#3B5B75"/>
+  <rect x="84" width="6" height="28" fill="#3B5B75"/>
+  <rect x="0.5" y="0.5" width="127" height="27" rx="3.5" fill="none" stroke="#C69B52" stroke-opacity="0.4"/>
+  <text x="44" y="18" fill="#F4EBDD" font-family="Verdana,Geneva,sans-serif" font-size="11" font-weight="600" text-anchor="middle">TYPESCRIPT</text>
+  <text x="106" y="18" fill="#F4EBDD" font-family="Verdana,Geneva,sans-serif" font-size="11" font-weight="700" text-anchor="middle">5.x</text>
+</svg>

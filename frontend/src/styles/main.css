@@ -1,420 +1,1035 @@
-/** * STYLING KODE: main.css * Lembar Gaya Utama: Pengaturan Reset Global, Sistem Modal, * Navbar & Dropdown Glassmorphism, Kartu Sejarah Berpendar, * Serta Konsistensi Warna Aksen (Merah & Kuning Emas). */
+/* ============================================================================
+   MAIN STYLESHEET — TAROMBO RAJA SIDABUKKE (OVERTHINKER ARCHITECT)
+   Quiet Chrome + One Bright Moment, 4px Grid, & Unslop Discipline
+   ============================================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Batak&display=swap');
 @import "./variables.css";
 @import "./layout.css";
 @import "./hover.css";
 @import "./toast.css";
 @import "./notification.css";
 
-/* ========================================================
-   1. BASE RESET & PENGATURAN TATA LETAK UTAMA
-   ======================================================== */
+.font-batak {
+  font-family: 'Noto Sans Batak', var(--font-sans);
+  letter-spacing: 0 !important;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+@keyframes ghCommitPulse {
+  0% { transform: scale(1); opacity: 0.78; }
+  70% { transform: scale(2.1); opacity: 0; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+
+@keyframes ghOrbitSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.gh-commit-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ghCommitPulse 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.gh-dot-orbit {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ghOrbitSpin 6s linear infinite;
+}
+
+body:not([data-active-view="view-tree"]) .gh-commit-pulse,
+body:not([data-active-view="view-tree"]) .gh-dot-orbit {
+  animation-play-state: paused;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  background: var(--bg-primary, #121217);
-  color: var(--text-main, #f3f4f6);
+  font-family: var(--font-sans);
+  background: var(--bg-primary);
+  color: var(--text-main);
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================================================
+   PAGE HEADER & SEGMENTED CONTROL
+   ============================================================================ */
+.ot-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.ot-page-title {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-main);
+  line-height: 1.25;
+}
+
+.ot-page-subtitle {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.6;
+  max-width: 720px;
+}
+
+.ot-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 8px 12px;
+}
+
+.ot-segmented-group {
+  display: inline-flex;
+  align-items: center;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 3px;
+  gap: 2px;
+}
+
+.btn-sub-view {
+  background: transparent;
+  color: var(--text-muted);
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.btn-sub-view:hover {
+  color: var(--text-main);
+}
+
+.btn-sub-view.active {
+  background: var(--accent-red) !important;
+  color: #ffffff !important;
+  font-weight: 600;
+}
+
+/* Search Box & Controls */
+.ot-search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0 10px;
+  height: 34px;
+  min-width: 220px;
+}
+
+.ot-search-box:focus-within {
+  border-color: var(--border-focus);
+}
+
+.ot-search-box input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-main);
+  font-size: 12.5px;
+  width: 100%;
+  font-family: var(--font-sans);
+}
+
+.ot-search-box button {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 2px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.ot-select,
+.ot-input,
+.ot-textarea {
+  background: var(--bg-input);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+
+.ot-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  height: 36px;
+  padding: 0 34px 0 12px;
+  cursor: pointer;
+  background-color: var(--bg-card);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%239D2929' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+}
+
+.ot-select:hover {
+  border-color: var(--border-strong);
+  background-color: var(--bg-card-hover);
+}
+
+.ot-select option {
+  background-color: var(--bg-elevated);
+  color: var(--text-main);
+}
+
+.ot-input[readonly] {
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+.ot-select:focus,
+.ot-input:focus,
+.ot-textarea:focus {
+  border-color: var(--border-focus);
+}
+
+.ot-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+/* Primary & Secondary Buttons */
+.ot-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: var(--accent-red);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--transition-fast);
+}
+
+.ot-btn-primary:hover {
+  background: var(--accent-red-hover);
+}
+
+.ot-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-main);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.ot-btn-secondary:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-strong);
+}
+
+/* ============================================================================
+   D3 TREE CANVAS (ONE BRIGHT MOMENT)
+   ============================================================================ */
+.ot-tree-canvas {
+  contain: layout style paint;
+  width: 100%;
+  height: 640px;
+  position: relative;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background-color: var(--bg-card);
+  background-image: radial-gradient(var(--canvas-grid-dot) 1px, transparent 1px);
+  background-size: 20px 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Heritage Branch Network Legend Bar & Canvas Controls Dock */
+.ot-branch-legend {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 6px 10px;
+  box-shadow: var(--shadow-sm);
+}
+
+.ot-tree-controls-dock {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 4px 6px;
+  box-shadow: var(--shadow-sm);
+}
+
+#ot-tree-breadcrumb {
+  max-width: 320px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media screen and (max-width: 1180px) {
+  .ot-branch-legend {
+    max-width: calc(100% - 28px);
+  }
+  .ot-tree-controls-dock {
+    top: 62px;
+    right: 14px;
+    left: 14px;
+    justify-content: flex-start;
+  }
+}
+
+@media screen and (max-width: 640px) {
+  .ot-branch-legend {
+    display: none;
+  }
+  .ot-tree-controls-dock {
+    top: 12px;
+    left: 12px;
+    right: 12px;
+  }
+}
+
+.ot-tree-bottom-dock {
+  position: absolute;
+  bottom: 16px;
+  left: 14px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  max-width: calc(100% - 80px);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 6px 12px;
+  box-shadow: var(--shadow-sm);
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.ot-branch-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+}
+
+.ot-branch-pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+}
+
+/* Linear / Vercel Auth Modal Styling */
+.ot-auth-card {
+  max-width: 420px;
+  padding: 28px;
+  border-radius: 16px;
+}
+
+.ot-auth-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.ot-auth-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ot-auth-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text-main);
+  line-height: 1.25;
+}
+
+.ot-auth-subtitle {
+  margin: 3px 0 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.ot-auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  margin-bottom: 18px;
+}
+
+.ot-auth-tab {
+  height: 34px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.ot-auth-tab.active {
+  background: var(--bg-card);
+  color: var(--text-main);
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
+
+.ot-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.ot-input-icon {
+  position: absolute;
+  left: 12px;
+  color: var(--text-muted);
+  pointer-events: none;
+  display: inline-flex;
+}
+
+.ot-input-with-icon {
+  width: 100%;
+  height: 40px;
+  padding: 0 38px 0 36px;
+  border-radius: 10px;
+}
+
+.ot-pass-toggle {
+  position: absolute;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.ot-pass-toggle:hover {
+  color: var(--text-main);
+  background: var(--bg-subtle);
+}
+
+.ot-auth-error {
+  display: none;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--accent-red-soft);
+  border: 1px solid rgba(230, 57, 70, 0.25);
+  color: var(--accent-red);
+  font-size: 12px;
+  line-height: 1.45;
+  margin-bottom: 14px;
+}
+
+.ot-auth-submit {
+  width: 100%;
+  height: 42px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ot-zoom-dock {
+  position: absolute;
+  bottom: 136px;
+  right: 16px;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  z-index: 10;
+  box-shadow: var(--shadow-md);
+}
+
+.ot-zoom-dock button {
+  background: transparent;
+  color: var(--text-main);
+  border: none;
+  border-bottom: 1px solid var(--border-color);
+  width: 36px;
+  height: 34px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--transition-fast);
+}
+
+.ot-zoom-dock button:last-child {
+  border-bottom: none;
+  font-size: 11px;
+  font-family: var(--font-mono);
+}
+
+.ot-zoom-dock button:hover {
+  background: var(--bg-subtle);
+}
+
+#tree-hover-tooltip {
+  display: none;
+  position: absolute;
+  z-index: 500;
+  pointer-events: none;
+  min-width: 240px;
+  max-width: 290px;
+  background: var(--bg-elevated) !important;
+  color: var(--text-main) !important;
+  border: 1px solid var(--border-strong) !important;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg) !important;
+  font-size: 12px;
+  opacity: 0;
+  transform: translateY(6px) scale(0.97);
+  transition: opacity 180ms cubic-bezier(0.16, 1, 0.3, 1), transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#tree-hover-tooltip.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* ============================================================================
+   CARDS, KPI GRID, TABLES, & SETTINGS
+   ============================================================================ */
+.ot-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
 }
 
-/* ========================================================
-   2. SISTEM MODAL & FORM INPUT (LAYER & INTERAKTIVITAS)
-   ======================================================== */
-.modal-backdrop-blur {
-  display: none;
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  background: rgba(0, 0, 0, 0.75);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  align-items: center;
-  justify-content: center;
-  pointer-events: none;
-  z-index: 99990;
+.ot-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  align-items: stretch;
 }
 
-.modal-backdrop-blur.show {
-  display: flex !important;
-  opacity: 1 !important;
-  visibility: visible !important;
-  pointer-events: auto !important;
+.ot-kpi-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ot-kpi-label {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.ot-kpi-value {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.ot-kpi-note {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.ot-table-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.ot-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.ot-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 12.5px;
+}
+
+.ot-table thead tr {
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-muted);
+}
+
+.ot-table th {
+  padding: 12px 16px;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.ot-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-secondary);
+}
+
+.ot-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.ot-pagination-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  border-top: 1px solid var(--border-color);
+  background: var(--bg-elevated);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+#view-settings .ot-settings-grid > .ot-card:last-child {
+  grid-column: 1 / -1;
+}
+
+@media screen and (max-width: 640px) {
+  .ot-grid-2col {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+.ot-settings-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.ot-footer {
+  margin-top: auto;
+  border-top: 1px solid var(--border-color);
+  padding: 16px 0 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Timeline Card Unslop Adaptation */
+.timeline-card-floating {
+  position: relative;
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: var(--shadow-sm) !important;
+  transition: border-color var(--transition-fast), transform var(--transition-smooth);
+}
+
+.timeline-card-floating:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong) !important;
+}
+
+.timeline-card-floating h3 {
+  color: var(--text-main) !important;
+}
+
+.timeline-card-floating p {
+  color: var(--text-secondary) !important;
 }
 
 #modal-add-member {
   z-index: 999999 !important;
-  pointer-events: auto !important;
 }
 
-.modal-backdrop-blur .modal-box-animated,
-#modal-add-member .modal-box-animated {
-  pointer-events: auto !important;
-  position: relative !important;
-  z-index: 1000000 !important;
-  background: var(--bg-card, #1c1c24);
-  border: 1px solid var(--border-color, #374151);
-  border-radius: 10px;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
-}
-
-#modal-add-member input, #modal-add-member textarea, #modal-add-member select,
-#modal-member-detail input, #modal-member-detail textarea, #modal-member-detail select {
+#modal-add-member input, #modal-add-member textarea,
+#modal-member-detail input, #modal-member-detail textarea {
   pointer-events: auto !important;
   user-select: text !important;
   -webkit-user-select: text !important;
   cursor: text !important;
-  position: relative;
-  z-index: 1000001 !important;
 }
 
-#modal-add-member button, #modal-member-detail button, .modal-backdrop-blur button {
+#modal-add-member select,
+#modal-member-detail select {
   pointer-events: auto !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
   cursor: pointer !important;
-  position: relative;
-  z-index: 1000001 !important;
 }
 
-/* ========================================================
-   3. NAVBAR, DROPDOWN ELEGAN, & TOOLTIP DINAMIS
-   ======================================================== */
-#btn-brand-dashboard.active {
-  background: rgba(239, 68, 68, 0.15) !important;
-  border: 1px solid rgba(239, 68, 68, 0.35) !important;
-}
-
-#btn-brand-dashboard.active svg, 
-#btn-brand-dashboard.active strong {
-  color: var(--accent-red, #ef4444) !important;
-}
-
-/* Pengaturan Presisi Logo Navbar (Proporsional & Tidak Meluber) */
-.navbar-brand-logo {
-  height: 42px !important;
-  width: auto !important;
-  object-fit: contain;
-  flex-shrink: 0;
-}
-
-.custom-dropdown-container {
-  position: relative;
-  display: inline-block;
-}
-
-.custom-select-trigger {
-  display: flex;
+/* ============================================================================
+   BARITA & SEJARAH — EDITORIAL HERO, GORGA ARCHIVE, & TIMELINE CARDS
+   ============================================================================ */
+.ot-history-hero {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 32px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: 20px;
+  padding: 40px 36px;
+  box-shadow: var(--shadow-md);
   align-items: center;
+}
+
+.ot-yovela-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.ot-yovela-section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 680px;
+}
+
+.ot-yovela-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.ot-yovela-pillar-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--transition-fast), transform var(--transition-smooth);
+}
+
+.ot-yovela-pillar-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-3px);
+}
+
+.ot-history-media-frame {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+  aspect-ratio: 16 / 9;
+}
+
+.ot-history-media-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ot-history-cultural-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.25fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.ot-ompu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  align-items: stretch;
+}
+
+.ot-ompu-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
   justify-content: space-between;
   gap: 8px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid var(--border-color, #374151);
-  padding: 5px 11px;
-  border-radius: 6px;
-  color: var(--text-main, #fff);
-  font-size: 11px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  white-space: nowrap;
+  height: 100%;
 }
 
-.custom-select-trigger:hover {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.25);
+.ot-timeline-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  align-items: stretch;
 }
 
-.custom-dropdown-menu {
-  display: none;
-  position: absolute;
-  top: calc(100% + 6px);
-  left: 0;
-  min-width: 190px;
-  background: rgba(24, 24, 32, 0.96);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--border-color, #374151);
-  border-radius: 8px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-  padding: 4px;
-  z-index: 1000;
+.ot-timeline-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 12px;
+  height: 100%;
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--transition-fast), transform var(--transition-smooth);
 }
 
-.custom-dropdown-menu.show {
-  display: flex;
+.ot-timeline-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
 }
 
-.custom-dropdown-item {
-  padding: 6px 10px;
-  border-radius: 5px;
-  font-size: 11px;
-  color: var(--text-main, #e5e7eb);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  transition: background 0.15s ease, color 0.15s ease;
+.ot-timeline-quote {
+  margin-top: auto;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  font-size: 12px;
+  font-style: italic;
+  color: var(--text-secondary);
+  line-height: 1.5;
 }
 
-.custom-dropdown-item:hover, 
-.custom-dropdown-item.selected {
-  background: var(--accent-red, #b91c1c);
-  color: #fff;
-}
-
-.pill-dropdown-box {
-  background: rgba(24, 24, 32, 0.96) !important;
-  backdrop-filter: blur(12px) !important;
-  -webkit-backdrop-filter: blur(12px) !important;
-  border: 1px solid var(--border-color, #374151) !important;
-  border-radius: 8px !important;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6) !important;
-  padding: 8px !important;
-}
-
-.pill-dropdown-box .dropdown-btn {
-  background: transparent;
-  border: none;
-  color: var(--text-main, #e5e7eb);
-  display: flex;
+.ot-yovela-eyebrow {
+  display: inline-flex;
   align-items: center;
   gap: 8px;
-  width: 100%;
-  padding: 7px 10px;
-  border-radius: 5px;
-  font-size: 11px;
-  cursor: pointer;
-  transition: background 0.15s;
-}
-
-.pill-dropdown-box .dropdown-btn:hover {
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.pill-dropdown-box .dropdown-btn.logout:hover {
-  background: rgba(239, 68, 68, 0.18);
-  color: #f87171;
-}
-
-#tree-hover-tooltip {
-  background: var(--bg-card, #1c1c24) !important;
-  color: var(--text-main, #1f2937) !important;
-  border: 1px solid var(--border-color, #e5e7eb) !important;
-  border-left: 3px solid var(--accent-red, #b91c1c) !important;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2) !important;
-}
-
-body[data-theme="normal"] #tree-hover-tooltip {
-  background: #ffffff !important;
-  color: #1f2937 !important;
-  border-color: #e5e7eb !important;
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12) !important;
-}
-
-/* ========================================================
-   4. BANNER HEADER KETERANGAN TIAP MENU
-   ======================================================== */
-.menu-header-banner {
-  background: linear-gradient(135deg, #1e1e28 0%, #171720 100%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-left: 4px solid var(--accent-red, #ef4444);
-  padding: 18px 22px;
-  border-radius: 10px;
-  margin-bottom: 20px;
-  display: flex;
-  gap: 16px;
-  align-items: flex-start;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
-}
-
-.menu-header-banner .banner-icon {
-  width: 32px;
-  height: 32px;
-  flex-shrink: 0;
-  color: var(--accent-red, #ef4444);
-  margin-top: 2px;
-}
-
-.menu-header-banner .banner-tag {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.8px;
-  text-transform: uppercase;
-  color: #f87171;
-  background: rgba(239, 68, 68, 0.15);
-  padding: 2px 8px;
-  border-radius: 4px;
-}
-
-.menu-header-banner .banner-subtitle {
-  font-size: 11px;
-  color: var(--text-muted, #9ca3af);
-}
-
-.menu-header-banner h2 {
-  margin: 6px 0 4px 0;
-  font-size: 17px;
-  color: #ffffff;
-  font-weight: 800;
-}
-
-.menu-header-banner p {
-  margin: 0;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  background: var(--accent-red-soft);
+  border: 1px solid rgba(230, 57, 70, 0.25);
+  color: var(--accent-red);
   font-size: 12px;
-  line-height: 1.6;
-  color: #d1d5db;
+  font-weight: 600;
+  width: fit-content;
 }
 
-/* ========================================================
-   5. DASHBOARD, LINIMASA SEJARAH, & ANIMASI HOVER
-   ======================================================== */
-.dashboard-top-blur-mask {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 90px;
-  background: linear-gradient(to bottom, rgba(18, 18, 23, 0.95) 0%, rgba(18, 18, 23, 0.75) 60%, rgba(18, 18, 23, 0) 100%);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  pointer-events: none;
-  z-index: 30;
+.ot-yovela-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-color);
 }
 
-.dashboard-card-hover {
-  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease, border-color 0.25s ease;
-  will-change: transform, box-shadow;
+.ot-yovela-metric-item strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-main);
 }
 
-.dashboard-card-hover:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45), 0 0 16px rgba(239, 68, 68, 0.2);
-  border-color: rgba(251, 191, 36, 0.45) !important;
+.ot-yovela-metric-item span {
+  font-size: 11.5px;
+  color: var(--text-muted);
 }
 
-.dashboard-row-hover {
-  transition: background-color 0.2s ease, transform 0.15s ease;
+.ot-list-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+  box-shadow: var(--shadow-sm);
 }
 
-.dashboard-row-hover:hover {
-  background-color: rgba(239, 68, 68, 0.06) !important;
+.ot-list-card:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-card-hover);
+  transform: translateX(2px);
 }
 
-.branch-bar-container {
-  transition: transform 0.2s ease;
+.ot-gen-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
 }
 
-.branch-bar-container:hover {
-  transform: translateX(4px);
+.ot-gen-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 12px;
+  align-items: stretch;
 }
 
-.timeline-card-floating {
-  position: relative;
-  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease, border-color 0.3s ease;
-  will-change: transform, filter;
+.ot-gen-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  cursor: pointer;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  transition: border-color var(--transition-fast), transform var(--transition-smooth);
 }
 
-.timeline-card-floating:hover {
-  transform: translateY(-8px) scale(1.015);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6), 0 0 20px rgba(239, 68, 68, 0.25);
-  border-color: rgba(251, 191, 36, 0.5) !important;
+.ot-gen-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
 }
 
-.timeline-shifting-blur {
-  filter: blur(8px) brightness(1.2);
-  transform: translateY(20px) scale(0.97);
-  opacity: 0.6;
-  pointer-events: none;
-  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+/* ============================================================================
+   RESPONSIVE BREAKPOINTS
+   ============================================================================ */
+@media screen and (max-width: 1024px) {
+  .ot-kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .ot-settings-grid,
+  .ot-history-hero,
+  .ot-history-cultural-grid,
+  .ot-yovela-pillars,
+  .ot-timeline-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
-@keyframes floatingBounce {
-  0%, 100% { transform: translateY(0); box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.4); }
-  50% { transform: translateY(6px); box-shadow: 0 0 14px 4px rgba(251, 191, 36, 0.25); }
-}
-
-.scroll-bounce-arrow {
-  animation: floatingBounce 1.8s infinite ease-in-out;
-}
-
-/* ========================================================
-   6. SCROLLBAR KUSTOM TAMPILAN POHON SILSILAH
-   ======================================================== */
-#container-tree-graphic::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-
-#container-tree-graphic::-webkit-scrollbar-track {
-  background: rgba(0, 0, 0, 0.35);
-}
-
-#container-tree-graphic::-webkit-scrollbar-thumb {
-  background: var(--border-color, #374151);
-  border-radius: 5px;
-  border: 2px solid #121217;
-}
-
-#container-tree-graphic::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-red, #ef4444);
-}
-
-/* ========================================================
-   7. RESPONSIF MOBILE (OPTIMASI LAYAR HP ANDROID & IOS)
-   ======================================================== */
 @media screen and (max-width: 768px) {
-  /* Perbaikan Floating Navbar agar ringkas, pas, dan tidak menutupi banner */
-  .app-floating-navbar {
-    padding: 3px 8px !important;
-    max-width: 95% !important;
-    min-height: 40px !important;
+  .ot-ompu-grid {
+    grid-template-columns: 1fr;
   }
-  
-  .navbar-brand-logo {
-    height: 34px !important;  /* Ukuran logo pas dan proporsional di HP */
-    width: auto !important;
-  }
-  
-  .navbar-brand-text strong {
-    font-size: 11px !important;
-  }
-  
-  .navbar-brand-text span {
-    font-size: 9px !important;
+  .ot-toolbar {
+    flex-direction: column;
+    align-items: stretch;
   }
 
-  /* Perbaikan Banner Menu agar teks dan ikon tidak terpotong di HP */
-  .menu-header-banner {
-    padding: 12px 14px !important;
-    gap: 10px !important;
-    flex-direction: column !important;
-    align-items: flex-start !important;
+  .ot-segmented-group {
+    width: 100%;
   }
 
-  .menu-header-banner h2 {
-    font-size: 15px !important;
+  .btn-sub-view {
+    flex: 1;
+    min-height: 40px;
   }
 
-  .menu-header-banner p {
-    font-size: 11px !important;
+  .ot-btn-primary,
+  .ot-btn-secondary,
+  .ot-select,
+  .ot-search-box {
+    min-height: 44px;
   }
 
-  /* Perbaikan Filter Cabang Silsilah & Kontrol di HP */
-  .custom-select-trigger, .custom-dropdown-menu {
-    font-size: 10px !important;
+  .ot-tree-canvas {
+    height: 500px;
+  }
+  .ot-zoom-dock {
+    bottom: 16px;
+    right: 16px;
   }
 
-  /* Penyesuaian Linimasa Sejarah di Layar Kecil */
-  #history-timeline-track > div:first-child {
-    left: 15px !important;
-  } 
-  .timeline-step-card {
-    justify-content: flex-start !important;
-    padding-left: 36px !important;
-  } 
-  .timeline-step-card > div {
-    width: 100% !important;
+  .ot-footer {
+    flex-direction: column;
+    gap: 4px;
+    text-align: center;
   }
 }

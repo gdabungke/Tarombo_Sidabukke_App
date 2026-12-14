@@ -1,26 +1,131 @@
+/* ============================================================================
+   DESIGN SYSTEM TOKENS — MODERN BATAK HERITAGE
+   Palette: Merah Gorga (#9D2929) · Hitam (#171717) · Krem (#F4EBDD) · Emas (#C69B52) · Putih Hangat (#F7F5F0)
+   ============================================================================ */
+
 :root {
-  --bg-primary: #0f0f11;
-  --bg-card: #18181c;
-  --bg-card-hover: #222228;
-  --text-main: #f9fafb;
-  --text-muted: #9ca3af;
-  --border-color: #2e2e38;
-  --accent-red: #991b1b;       /* Merah marun tradisional */
-  --accent-red-hover: #b91c1c;
-  --accent-gold: #d97706;      /* Aksen emas Batak */
-  --transition-speed: 0.25s;
-  --base-font-size: 14px;
+  /* Light Mode: Krem & Putih Hangat Heritage */
+  --bg-primary: #F4EBDD;
+  --bg-elevated: #F7F5F0;
+  --bg-card: #F7F5F0;
+  --bg-card-hover: #ECE1CF;
+  --bg-subtle: rgba(23, 23, 23, 0.045);
+  --bg-input: #FFFFFF;
+  --glass-bg: rgba(247, 245, 240, 0.96);
+
+  /* Gorga Batak Subtle Background Pattern (Merah Gorga + Emas) */
+  --gorga-bg-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='120' viewBox='0 0 160 120' fill='none'%3E%3Cpath d='M0 60 L30 30 L60 60 L30 90 Z M100 60 L130 30 L160 60 L130 90 Z' stroke='%239D2929' stroke-opacity='0.085' stroke-width='1.3'/%3E%3Ccircle cx='80' cy='60' r='10' stroke='%23C69B52' stroke-opacity='0.14' stroke-width='1.2'/%3E%3Ctext x='80' y='28' text-anchor='middle' font-size='13' fill='%239D2929' fill-opacity='0.08' font-family='sans-serif'%3E%E1%AF%96%E1%AF%92%E1%AF%94%E1%AF%AC%E1%AF%B2%E1%AF%85%E1%AF%AC%3C/text%3E%3C/svg%3E");
+
+  /* Theme Toggle Switch */
+  --theme-btn-bg: #ECE1CF;
+  --theme-btn-text: #171717;
+  --theme-btn-border: rgba(23, 23, 23, 0.16);
+  --theme-btn-pill-bg: #171717;
+  --theme-btn-pill-text: #F7F5F0;
+
+  /* 3 Text Roles */
+  --text-main: #171717;
+  --text-secondary: #33302B;
+  --text-muted: #6B655C;
+
+  /* Hairline Borders */
+  --border-color: rgba(23, 23, 23, 0.10);
+  --border-strong: rgba(23, 23, 23, 0.20);
+  --border-focus: rgba(157, 41, 41, 0.50);
+
+  /* Heritage Accents */
+  --accent-red: #9D2929;
+  --accent-red-soft: rgba(157, 41, 41, 0.10);
+  --accent-red-hover: #7E1F1F;
+  --accent-gold: #C69B52;
+  --accent-gold-soft: rgba(198, 155, 82, 0.14);
+  --accent-forest: #2D4F3E;
+  --accent-forest-hover: #213B2E;
+  --accent-emerald: #2D6A4F;
+  --accent-emerald-soft: rgba(45, 106, 79, 0.12);
+  --accent-blue: #3B5B75;
+
+  /* Soft Neutral Shadows */
+  --shadow-sm: 0 2px 6px rgba(23, 23, 23, 0.04);
+  --shadow-md: 0 10px 28px rgba(23, 23, 23, 0.07);
+  --shadow-lg: 0 22px 48px rgba(23, 23, 23, 0.12);
+  --canvas-grid-dot: rgba(23, 23, 23, 0.10);
+
+  /* Spacing Scale (4px–80px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  /* Radius Scale (12–18px cards, 8px controls) */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 18px;
+  --radius-pill: 9999px;
+
+  --transition-fast: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-smooth: 280ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Typography Families & Clamp Scale */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-editorial: 'Playfair Display', Georgia, serif;
+  --font-heritage: 'Cinzel', Georgia, serif;
+  --font-batak: 'Noto Sans Batak', var(--font-sans);
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --text-hero: clamp(2.125rem, 4.2vw, 3.5rem);
+  --text-page: clamp(1.625rem, 2.5vw, 2.25rem);
+  --text-section: clamp(1.3125rem, 1.8vw, 1.75rem);
+  --text-card: clamp(1.0625rem, 1.25vw, 1.25rem);
+  --text-body: clamp(0.875rem, 1vw, 0.9375rem);
+  --text-caption: clamp(0.6875rem, 0.8vw, 0.75rem);
 }
 
-body[data-theme="normal"] {
-  --bg-primary: #f8fafc;
-  --bg-card: #ffffff;
-  --bg-card-hover: #f1f5f9;
-  --text-main: #0f172a;
-  --text-muted: #64748b;
-  --border-color: #e2e8f0;
-}
+/* Dark Mode: Hitam (#171717) + Merah Gorga + Emas */
+body[data-theme="dark"] {
+  --bg-primary: #171717;
+  --bg-elevated: #1E1E1E;
+  --bg-card: #212121;
+  --bg-card-hover: #2A2A2A;
+  --bg-subtle: rgba(244, 235, 221, 0.06);
+  --bg-input: #121212;
+  --glass-bg: rgba(30, 30, 30, 0.96);
 
-body[data-fontsize="small"] { font-size: 12px; }
-body[data-fontsize="medium"] { font-size: 14px; }
-body[data-fontsize="large"] { font-size: 16px; }
+  --gorga-bg-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='120' viewBox='0 0 160 120' fill='none'%3E%3Cpath d='M0 60 L30 30 L60 60 L30 90 Z M100 60 L130 30 L160 60 L130 90 Z' stroke='%239D2929' stroke-opacity='0.16' stroke-width='1.3'/%3E%3Ccircle cx='80' cy='60' r='10' stroke='%23C69B52' stroke-opacity='0.14' stroke-width='1.2'/%3E%3Ctext x='80' y='28' text-anchor='middle' font-size='13' fill='%23C69B52' fill-opacity='0.10' font-family='sans-serif'%3E%E1%AF%96%E1%AF%92%E1%AF%94%E1%AF%AC%E1%AF%B2%E1%AF%85%E1%AF%AC%3C/text%3E%3C/svg%3E");
+
+  --theme-btn-bg: #242424;
+  --theme-btn-text: #F4EBDD;
+  --theme-btn-border: rgba(198, 155, 82, 0.35);
+  --theme-btn-pill-bg: #C69B52;
+  --theme-btn-pill-text: #171717;
+
+  --text-main: #F4EBDD;
+  --text-secondary: #D9CFC0;
+  --text-muted: #9E9589;
+
+  --border-color: rgba(244, 235, 221, 0.09);
+  --border-strong: rgba(244, 235, 221, 0.18);
+  --border-focus: rgba(198, 155, 82, 0.55);
+
+  --accent-red: #C43C3C;
+  --accent-red-soft: rgba(196, 60, 60, 0.18);
+  --accent-red-hover: #9D2929;
+  --accent-gold: #C69B52;
+  --accent-gold-soft: rgba(198, 155, 82, 0.16);
+  --accent-forest: #528A6D;
+  --accent-forest-hover: #67A384;
+  --accent-emerald: #52B788;
+  --accent-emerald-soft: rgba(82, 183, 136, 0.16);
+  --accent-blue: #6B8BA4;
+
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.36);
+  --shadow-lg: 0 22px 48px rgba(0, 0, 0, 0.54);
+  --canvas-grid-dot: rgba(244, 235, 221, 0.10);
+}

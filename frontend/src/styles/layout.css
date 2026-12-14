@@ -1,74 +1,853 @@
-/* Viewport Konten Utama */
-.app-viewport {
-  flex: 1;
-  position: relative;
-  overflow-y: auto;
-  overflow-x: hidden;
-  padding-top: 76px;
-  box-sizing: border-box;
+/* ============================================================================
+   LAYOUT & APP SHELL — OVERTHINKER WEB UI ARCHITECT
+   3-Zone Floating Header (Left Glassy Pill + Center Standalone Logo + Right Glassy Pill)
+   ============================================================================ */
+
+.ot-shell {
   display: flex;
-  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--bg-primary);
+  color: var(--text-main);
 }
 
-/* Tampilan Pohon Silsilah Fullscreen */
-#view-tree {
-  padding-top: 0 !important;
-  height: 100% !important;
-  flex: 1;
+.ot-guest-only {
+  display: none;
 }
 
-/* Floating Navbar Mengambang (Pill Style) */
-.app-floating-navbar {
-  position: fixed;
-  top: 14px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 1000;
-  background: rgba(24, 24, 32, 0.94);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 40px;
-  padding: 6px 14px;
+.ot-shell.ot-guest-mode .ot-guest-only {
+  display: inline-flex;
+}
+
+.nav-pill-btn {
   display: flex;
-  flex-direction: row;
-  flex-wrap: nowrap;
   align-items: center;
   gap: 10px;
-  width: max-content;
-  max-width: 96vw;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
-  box-sizing: border-box;
-}
-
-.pill-divider {
-  width: 1px;
-  height: 20px;
-  background: rgba(255, 255, 255, 0.15);
-  flex-shrink: 0;
-}
-
-/* Tombol Menu Navigasi */
-.nav-pill-btn {
+  height: 36px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
   background: transparent;
-  border: none;
-  color: var(--text-muted, #9ca3af);
-  padding: 6px 12px;
-  border-radius: 20px;
-  font-size: 11.5px;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 13px;
   font-weight: 500;
   cursor: pointer;
-  white-space: nowrap;
-  transition: all 0.15s ease;
+  width: 100%;
+  text-align: left;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.nav-pill-btn:hover {
+  background: var(--bg-subtle);
+  color: var(--text-main);
 }
 
 .nav-pill-btn.active {
-  background: var(--accent-red, #b91c1c) !important;
-  color: #fff !important;
+  background: var(--accent-red-soft);
+  color: var(--accent-red);
+  border-color: rgba(157, 41, 41, 0.22);
+  font-weight: 600;
+}
+
+/* Main Column + Gorga Batak Background */
+.ot-main-column {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-primary);
+  background-image: var(--gorga-bg-image);
+  background-size: 120px 120px;
+}
+
+/* ============================================================================
+   3-ZONE FLOATING HEADER:
+   LEFT GLASSY CAPSULE | STANDALONE CENTER LOGO & BRAND | RIGHT GLASSY CAPSULE
+   ============================================================================ */
+.ot-header-bar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  flex-shrink: 0;
+  width: 100%;
+  padding-top: 12px;
+  background: transparent;
+  border-bottom: none;
+  pointer-events: none;
+}
+
+.ot-header-inner {
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.ot-header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  pointer-events: auto;
+}
+
+.ot-header-left-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-md);
+}
+
+.ot-header-nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Mode Switching untuk Nav Tamu vs Anggota Login */
+.ot-shell.ot-guest-mode .ot-nav-auth {
+  display: none !important;
+}
+
+.ot-shell:not(.ot-guest-mode) .ot-nav-guest {
+  display: none !important;
+}
+
+.ot-shell:not(.ot-guest-mode) #ot-mobile-drawer .ot-nav-auth {
+  display: flex;
+}
+
+.ot-shell.ot-guest-mode #ot-mobile-drawer .ot-nav-guest {
+  display: flex;
+}
+
+.ot-header-nav .nav-pill-btn {
+  width: auto;
+  height: 32px;
+  padding: 0 11px;
+  font-size: 12.5px;
+  font-weight: 500;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.ot-header-nav .nav-pill-btn:hover {
+  background: var(--bg-subtle);
+  color: var(--text-main);
+}
+
+.ot-header-nav .nav-pill-btn.active {
+  background: transparent;
+  color: var(--accent-red);
+  font-weight: 600;
+}
+
+.ot-nav-indicator {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2.5px;
+  width: 0;
+  border-radius: 9999px;
+  background: var(--accent-red);
+  pointer-events: none;
+}
+
+.ot-hamburger-btn {
+  display: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 9999px;
+  border: 1px solid var(--border-color);
+  background: var(--glass-bg);
+  box-shadow: var(--shadow-md);
+  color: var(--text-main);
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* ELECTRON-STYLE STANDALONE CENTER LOGO & ORBITING BATAK ICONS (DI LUAR HEADER) */
+.ot-electron-showcase {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 16px 10px;
+}
+
+.ot-electron-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 42px;
+  max-width: 860px;
+  width: 100%;
+}
+
+.ot-batak-orbit {
+  display: grid;
+  grid-template-columns: repeat(3, 36px);
+  gap: 16px 18px;
+  align-items: center;
+  justify-items: center;
+}
+
+@keyframes otFloatIcon {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  100% { transform: translate3d(0, -6px, 0) rotate(5deg); }
+}
+
+body:not([data-active-view="view-dashboard"]) .ot-batak-float-icon {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ot-batak-float-icon {
+    animation: none;
+  }
+}
+
+.ot-batak-float-icon {
+  animation: otFloatIcon 3.2s ease-in-out infinite alternate;
+  stroke: var(--accent-red);
+  fill: none;
+  stroke-width: 1.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.48;
+  will-change: transform;
+}
+
+.ot-batak-float-icon.ot-icon-sm {
+  width: 16px;
+  height: 16px;
+  opacity: 0.38;
+}
+
+.ot-batak-float-icon.ot-icon-md {
+  width: 22px;
+  height: 22px;
+  opacity: 0.5;
+}
+
+.ot-batak-float-icon.ot-icon-lg {
+  width: 30px;
+  height: 30px;
+  opacity: 0.6;
+}
+
+.ot-center-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  border: none;
+  padding: 6px 14px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.ot-center-tugu-slot {
+  width: 152px;
+  height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ot-dash-tugu-showcase {
+  width: 124px;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 14px;
+  background: var(--bg-subtle);
+  padding: 6px;
+}
+
+.ot-splash-screen {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: var(--bg-primary);
+  background-image: var(--gorga-bg-image);
+  background-size: 120px 120px;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+
+.ot-splash-screen.show {
+  display: flex;
+}
+
+.ot-splash-screen.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ot-splash-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+  padding: 24px;
+}
+
+.ot-splash-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ot-splash-caption strong {
+  font-family: var(--font-editorial);
+  font-size: 24px;
+  color: var(--text-main);
+}
+
+.ot-splash-caption span {
+  font-size: 14px;
+  color: var(--accent-red);
+}
+
+.ot-center-brand-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.25;
+  text-align: center;
+  gap: 2px;
+}
+
+.ot-center-brand-text strong {
+  font-family: var(--font-editorial);
+  font-size: 25px;
+  font-weight: 700;
+  color: var(--text-main);
+  white-space: nowrap;
+}
+
+.ot-center-brand-text > span {
+  font-size: 13.5px;
+  color: var(--accent-red);
+  white-space: nowrap;
+}
+
+/* Dashboard SaaS Polish (@overthinker-web-ui-engineer) */
+.ot-dash-bento-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 22px 24px;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-elevated) 100%);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+}
+
+.ot-dash-banner-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  flex: 1;
+  min-width: 260px;
+}
+
+.ot-dash-banner-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--accent-red-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ot-dash-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ot-kpi-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ot-kpi-icon-badge {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--accent-red-soft);
+  color: var(--accent-red);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ot-dash-status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.ot-dash-status-pill.approved {
+  background: rgba(42, 107, 83, 0.14);
+  color: var(--accent-emerald);
+}
+
+.ot-dash-status-pill.pending {
+  background: var(--accent-gold-soft);
+  color: var(--accent-gold);
+}
+
+.ot-dash-status-pill.rejected {
+  background: var(--accent-red-soft);
+  color: var(--accent-red);
+}
+
+.ot-sidabukke-red {
+  color: var(--accent-red);
+}
+
+.ot-kpi-batak-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--accent-red-soft);
+  color: var(--accent-red);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 16px;
   font-weight: 700;
 }
 
-/* Dropdown Profil Pengguna */
+.ot-kpi-batak-badge.ot-batak-gold {
+  color: var(--accent-gold);
+  background: var(--accent-gold-soft);
+}
+
+.ot-kpi-batak-badge.ot-batak-blue {
+  color: var(--accent-blue);
+  background: rgba(59, 91, 117, 0.14);
+}
+
+.ot-kpi-batak-badge.ot-batak-emerald {
+  color: var(--accent-emerald);
+  background: rgba(42, 107, 83, 0.14);
+}
+
+.ot-branch-jump-row {
+  width: 100%;
+  background: var(--bg-subtle);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 12px 14px;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease;
+}
+
+.ot-branch-jump-row:hover {
+  transform: translateX(3px);
+  border-color: var(--accent-red);
+  background: var(--bg-card);
+}
+
+.ot-sundut-mini-chart {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  align-items: end;
+  height: 112px;
+  padding-top: 8px;
+}
+
+.ot-sundut-bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  height: 100%;
+}
+
+.ot-sundut-bar-track {
+  width: 100%;
+  max-width: 26px;
+  flex: 1;
+  background: var(--bg-subtle);
+  border-radius: 8px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.ot-sundut-bar-fill {
+  width: 100%;
+  background: linear-gradient(180deg, var(--accent-red) 0%, #6E1A1A 100%);
+  border-radius: 8px;
+  transition: height 0.55s ease;
+}
+
+.ot-sundut-bar-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.ot-gallery-mini-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ot-gallery-mini-thumb {
+  width: 34px;
+  height: 26px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid var(--border-color);
+  flex-shrink: 0;
+}
+
+.btn-hist-filter {
+  height: 26px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn-hist-filter.active {
+  background: var(--accent-red);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+/* Dashboard Spacing & 2-Column Bento Mid Grid */
+#view-dashboard.app-main-section {
+  gap: 32px;
+}
+
+#view-dashboard .ot-kpi-grid {
+  gap: 22px;
+}
+
+#view-dashboard .ot-kpi-card {
+  padding: 24px;
+  gap: 12px;
+}
+
+.ot-dash-bento-mid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 26px;
+  align-items: stretch;
+}
+
+@media screen and (max-width: 1024px) {
+  .ot-dash-bento-mid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ZONA KANAN — FLOATING GLASSY CAPSULE CONTROLS */
+.ot-header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  pointer-events: auto;
+}
+
+.ot-header-controls-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-md);
+}
+
+.ot-lang-menu {
+  position: relative;
+}
+
+.ot-lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 9px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.ot-lang-btn:hover {
+  background: var(--bg-card);
+  color: var(--text-main);
+}
+
+.ot-lang-dropdown {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 38px;
+  width: 184px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  padding: 6px;
+  z-index: 1100;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ot-lang-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 34px;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+}
+
+.ot-lang-option:hover,
+.ot-lang-option.active {
+  background: var(--bg-subtle);
+  color: var(--accent-red);
+  font-weight: 600;
+}
+
+/* Mobile/Tablet Drawer */
+.ot-drawer-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(23, 23, 23, 0.62);
+  z-index: 99980;
+}
+
+.ot-drawer-backdrop.show {
+  display: block;
+}
+
+.ot-mobile-drawer {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 280px;
+  max-width: 82vw;
+  background: var(--bg-elevated);
+  border-right: 1px solid var(--border-color);
+  box-shadow: var(--shadow-lg);
+  padding: 20px 16px;
+  z-index: 99985;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ot-mobile-drawer.show {
+  display: flex;
+}
+
+/* Theme-Adaptive Icon-Only Switch (Tanpa Nama Warna) */
+.ot-theme-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--theme-btn-border);
+  background: var(--theme-btn-bg);
+  color: var(--theme-btn-text);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.ot-theme-switch:hover {
+  border-color: var(--accent-red);
+}
+
+.ot-theme-switch-pill {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: var(--theme-btn-pill-bg);
+  color: var(--theme-btn-pill-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+@media screen and (max-width: 1024px) {
+  .ot-header-left-pill {
+    display: none;
+  }
+  .ot-hamburger-btn {
+    display: inline-flex;
+  }
+  .ot-header-inner {
+    padding: 0 16px;
+  }
+}
+
+@media screen and (max-width: 640px) {
+  .ot-batak-orbit {
+    gap: 8px 10px;
+  }
+  .ot-electron-stage {
+    gap: 14px;
+  }
+  .ot-center-tugu-slot {
+    width: 96px;
+    height: 70px;
+  }
+  .ot-center-brand-text strong {
+    font-size: 19px;
+  }
+  #btn-guest-login span {
+    display: none;
+  }
+  #pill-user-name {
+    max-width: 82px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .ot-header-controls-pill {
+    gap: 4px;
+    padding: 3px 6px;
+  }
+  .ot-batak-orbit {
+    grid-template-columns: repeat(2, 24px);
+    gap: 6px;
+  }
+  .ot-batak-orbit .ot-batak-float-icon:nth-child(3),
+  .ot-batak-orbit .ot-batak-float-icon:nth-child(6) {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  #btn-open-cmd-palette kbd {
+    display: none;
+  }
+}
+
+/* Content Viewport */
+.app-viewport {
+  flex: 1;
+  width: 100%;
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 20px 24px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.app-main-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* StatusBadge */
+.ot-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 500;
+  border: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.ot-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--accent-emerald);
+}
+
+/* User Profile Menu */
 .pill-user-menu {
   position: relative;
 }
@@ -76,45 +855,45 @@
 .pill-user-btn {
   display: flex;
   align-items: center;
-  gap: 7px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid var(--border-color, #374151);
-  padding: 4px 10px 4px 6px;
-  border-radius: 20px;
+  gap: 8px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  padding: 4px 10px 4px 4px;
+  border-radius: var(--radius-pill);
   cursor: pointer;
-  color: var(--text-main, #f3f4f6);
-  font-size: 11px;
-  font-weight: 600;
-  outline: none;
+  color: var(--text-main);
+  font-size: 12px;
+  font-weight: 500;
+  height: 32px;
 }
 
 .pill-user-avatar {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--accent-red, #b91c1c);
-  color: #fff;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: var(--accent-forest);
+  color: #F5F1E8;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 10px;
-  font-weight: 700;
+  font-size: 11px;
+  font-weight: 600;
 }
 
 .pill-dropdown-box {
   display: none;
   position: absolute;
   right: 0;
-  top: 36px;
-  width: 190px;
-  background: var(--bg-card, #1c1c24);
-  border: 1px solid var(--border-color, #374151);
-  border-radius: 10px;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
-  padding: 8px;
+  top: 40px;
+  width: 212px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  padding: 6px;
   z-index: 1100;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
 }
 
 .dropdown-btn {
@@ -122,88 +901,136 @@
   align-items: center;
   gap: 8px;
   width: 100%;
-  height: 32px;
-  padding: 0 8px;
+  height: 34px;
+  padding: 0 10px;
   background: transparent;
   border: none;
-  border-radius: 5px;
-  color: var(--text-main, #f3f4f6);
-  font-size: 11px;
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 500;
   cursor: pointer;
+  transition: background-color var(--transition-fast);
 }
 
-.dropdown-btn svg {
-  width: 14px;
-  height: 14px;
-  stroke: currentColor;
-  fill: none;
-  stroke-width: 2;
+.dropdown-btn:hover {
+  background: var(--bg-subtle);
+  color: var(--text-main);
 }
 
 .dropdown-btn.logout {
-  color: #ef4444;
+  color: var(--accent-red);
 }
 
-/* Modal Backdrop Blur & Animasi */
+/* Modals */
 .modal-backdrop-blur {
   display: none;
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(10, 10, 15, 0.7);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(14, 38, 28, 0.68);
   justify-content: center;
   align-items: center;
-  z-index: 2000;
-  opacity: 0;
-  transition: opacity 0.25s ease;
+  z-index: 99990;
 }
 
 .modal-backdrop-blur.show {
   display: flex !important;
-  opacity: 1;
+  opacity: 1 !important;
+  pointer-events: auto !important;
 }
 
 .modal-box-animated {
-  background: var(--bg-card, #1c1c24);
-  padding: 22px;
-  border-radius: 12px;
-  border: 1px solid rgba(185, 28, 28, 0.4);
-  max-width: 440px;
+  background: var(--bg-elevated);
+  padding: 26px;
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+  max-width: 470px;
   width: 92%;
-  color: var(--text-main, #f3f4f6);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
-  transform: scale(0.92) translateY(12px);
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  color: var(--text-main);
+  box-shadow: var(--shadow-lg);
+  contain: layout style;
 }
 
-.modal-backdrop-blur.show .modal-box-animated {
-  transform: scale(1) translateY(0);
+/* Mobile 5-Slot Bottom Navigation */
+.ot-mobile-nav {
+  display: none;
 }
 
-/* Komponen Ikon Vektor */
 .ui-icon {
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
   stroke: currentColor;
   fill: none;
-  stroke-width: 2;
+  stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
   vertical-align: middle;
   display: inline-block;
+  flex-shrink: 0;
 }
 
-.tugu-icon {
-  width: 40px;
-  height: 40px;
-  fill: none;
-  stroke: var(--accent-red, #ef4444);
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  flex-shrink: 0;
+@media screen and (max-width: 768px) {
+  .ot-sidebar {
+    display: none !important;
+  }
+
+  .ot-shell.ot-guest-mode .ot-guest-nav {
+    display: none;
+  }
+
+  .ot-topbar-wrap {
+    padding: 10px 12px 0;
+  }
+
+  .app-viewport {
+    padding: 16px 14px 112px;
+  }
+
+  .ot-mobile-nav {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    position: fixed;
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    z-index: 900;
+    background: var(--glass-bg);
+    border: 1px solid var(--border-strong);
+    border-radius: 28px;
+    padding: 6px 8px max(6px, env(safe-area-inset-bottom));
+    box-shadow: var(--shadow-lg);
+    gap: 4px;
+  }
+
+  .ot-shell.ot-guest-mode ~ .ot-mobile-nav {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .ot-shell.ot-guest-mode ~ .ot-mobile-nav .ot-auth-only {
+    display: none !important;
+  }
+
+  .ot-mobile-slot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 44px;
+    border-radius: 20px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .ot-mobile-slot.active {
+    background: var(--accent-red-soft);
+    color: var(--accent-red);
+    font-weight: 600;
+  }
 }

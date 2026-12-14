@@ -2,6 +2,7 @@
   {
     "id": "person_1",
     "fullName": "Raja Sinalin",
+    "taromboName": "Raja Sinalin",
     "generationLevel": 1,
     "parentId": null,
     "orderIndex": 1,
@@ -11,6 +12,7 @@
   {
     "id": "person_2",
     "fullName": "Op. Dukit Talun",
+    "taromboName": "Op. Dukit Talun",
     "generationLevel": 2,
     "parentId": "person_1",
     "orderIndex": 1,
@@ -20,6 +22,7 @@
   {
     "id": "person_3",
     "fullName": "Op. Guru Marsait Lipan",
+    "taromboName": "Op. Guru Marsait Lipan",
     "generationLevel": 2,
     "parentId": "person_1",
     "orderIndex": 2,
@@ -29,6 +32,7 @@
   {
     "id": "person_4",
     "fullName": "Op. Ni Unggul",
+    "taromboName": "Op. Ni Unggul",
     "generationLevel": 2,
     "parentId": "person_1",
     "orderIndex": 3,
@@ -38,6 +42,7 @@
   {
     "id": "person_5",
     "fullName": "Op. Soimbangon",
+    "taromboName": "Op. Soimbangon",
     "generationLevel": 3,
     "parentId": "person_2",
     "orderIndex": 1,
@@ -47,6 +52,7 @@
   {
     "id": "person_6",
     "fullName": "Op. Mangara",
+    "taromboName": "Op. Mangara",
     "generationLevel": 3,
     "parentId": "person_2",
     "orderIndex": 2,
@@ -56,6 +62,7 @@
   {
     "id": "person_7",
     "fullName": "A. Soimbangon",
+    "taromboName": "A. Soimbangon",
     "generationLevel": 4,
     "parentId": "person_5",
     "orderIndex": 1,
@@ -65,6 +72,7 @@
   {
     "id": "person_8",
     "fullName": "A. Mangara",
+    "taromboName": "A. Mangara",
     "generationLevel": 4,
     "parentId": "person_6",
     "orderIndex": 1,
@@ -74,6 +82,7 @@
   {
     "id": "person_9",
     "fullName": "Op. Bunga Tolong",
+    "taromboName": "Op. Bunga Tolong",
     "generationLevel": 3,
     "parentId": "person_3",
     "orderIndex": 1,
@@ -83,6 +92,7 @@
   {
     "id": "person_10",
     "fullName": "Op. Sininta",
+    "taromboName": "Op. Sininta",
     "generationLevel": 3,
     "parentId": "person_3",
     "orderIndex": 2,
@@ -92,6 +102,7 @@
   {
     "id": "person_11",
     "fullName": "Op. Bunga Indot",
+    "taromboName": "Op. Bunga Indot",
     "generationLevel": 4,
     "parentId": "person_9",
     "orderIndex": 1,
@@ -101,6 +112,7 @@
   {
     "id": "person_12",
     "fullName": "Op. Dahang",
+    "taromboName": "Op. Dahang",
     "generationLevel": 4,
     "parentId": "person_9",
     "orderIndex": 2,
@@ -110,6 +122,7 @@
   {
     "id": "person_13",
     "fullName": "Op. Plahu",
+    "taromboName": "Op. Plahu",
     "generationLevel": 5,
     "parentId": "person_11",
     "orderIndex": 1,
@@ -119,6 +132,7 @@
   {
     "id": "person_14",
     "fullName": "P. Sakunak",
+    "taromboName": "P. Sakunak",
     "generationLevel": 6,
     "parentId": "person_13",
     "orderIndex": 1,
@@ -128,6 +142,7 @@
   {
     "id": "person_15",
     "fullName": "Op. Gaji",
+    "taromboName": "Op. Gaji",
     "generationLevel": 7,
     "parentId": "person_14",
     "orderIndex": 1,
@@ -137,6 +152,7 @@
   {
     "id": "person_16",
     "fullName": "A. Lage",
+    "taromboName": "A. Lage",
     "generationLevel": 5,
     "parentId": "person_12",
     "orderIndex": 1,
@@ -146,6 +162,7 @@
   {
     "id": "person_17",
     "fullName": "Op. Ppaga",
+    "taromboName": "Op. Ppaga",
     "generationLevel": 5,
     "parentId": "person_12",
     "orderIndex": 2,
@@ -155,6 +172,7 @@
   {
     "id": "person_18",
     "fullName": "Op. Basar",
+    "taromboName": "Op. Basar",
     "generationLevel": 5,
     "parentId": "person_12",
     "orderIndex": 3,
@@ -164,6 +182,7 @@
   {
     "id": "person_19",
     "fullName": "Timbang",
+    "taromboName": "Timbang",
     "generationLevel": 5,
     "parentId": "person_12",
     "orderIndex": 4,
@@ -173,6 +192,7 @@
   {
     "id": "person_20",
     "fullName": "Badia",
+    "taromboName": "Badia",
     "generationLevel": 5,
     "parentId": "person_12",
     "orderIndex": 5,
@@ -182,6 +202,7 @@
   {
     "id": "person_21",
     "fullName": "A. Paga",
+    "taromboName": "A. Paga",
     "generationLevel": 6,
     "parentId": "person_17",
     "orderIndex": 1,
@@ -191,6 +212,7 @@
   {
     "id": "person_22",
     "fullName": "A. Basar",
+    "taromboName": "A. Basar",
     "generationLevel": 6,
     "parentId": "person_18",
     "orderIndex": 1,
@@ -200,6 +222,7 @@
   {
     "id": "person_23",
     "fullName": "A. Ruhut",
+    "taromboName": "A. Ruhut",
     "generationLevel": 4,
     "parentId": "person_10",
     "orderIndex": 1,
@@ -209,6 +232,7 @@
   {
     "id": "person_24",
     "fullName": "A. Sininta",
+    "taromboName": "A. Sininta",
     "generationLevel": 4,
     "parentId": "person_10",
     "orderIndex": 2,
@@ -218,6 +242,7 @@
   {
     "id": "person_25",
     "fullName": "Op. Ombing",
+    "taromboName": "Op. Ombing",
     "generationLevel": 3,
     "parentId": "person_4",
     "orderIndex": 1,
@@ -227,6 +252,7 @@
   {
     "id": "person_26",
     "fullName": "Op. Bangun",
+    "taromboName": "Op. Bangun",
     "generationLevel": 3,
     "parentId": "person_4",
     "orderIndex": 2,
@@ -236,6 +262,7 @@
   {
     "id": "person_27",
     "fullName": "Op. Pasu",
+    "taromboName": "Op. Pasu",
     "generationLevel": 3,
     "parentId": "person_4",
     "orderIndex": 3,
@@ -245,6 +272,7 @@
   {
     "id": "person_28",
     "fullName": "Op. Sumirlan",
+    "taromboName": "Op. Sumirlan",
     "generationLevel": 3,
     "parentId": "person_4",
     "orderIndex": 4,
@@ -254,6 +282,7 @@
   {
     "id": "person_29",
     "fullName": "Op. Jalur",
+    "taromboName": "Op. Jalur",
     "generationLevel": 4,
     "parentId": "person_25",
     "orderIndex": 1,
@@ -263,6 +292,7 @@
   {
     "id": "person_30",
     "fullName": "Rualji",
+    "taromboName": "Rualji",
     "generationLevel": 5,
     "parentId": "person_29",
     "orderIndex": 1,
@@ -272,6 +302,7 @@
   {
     "id": "person_31",
     "fullName": "Op. Bontor",
+    "taromboName": "Op. Bontor",
     "generationLevel": 4,
     "parentId": "person_26",
     "orderIndex": 1,
@@ -281,6 +312,7 @@
   {
     "id": "person_32",
     "fullName": "A. Pasu",
+    "taromboName": "A. Pasu",
     "generationLevel": 4,
     "parentId": "person_27",
     "orderIndex": 1,
@@ -290,6 +322,7 @@
   {
     "id": "person_33",
     "fullName": "A. Sumirlan",
+    "taromboName": "A. Sumirlan",
     "generationLevel": 4,
     "parentId": "person_28",
     "orderIndex": 1,
@@ -299,6 +332,7 @@
   {
     "id": "person_34",
     "fullName": "Haminta",
+    "taromboName": "Haminta",
     "generationLevel": 5,
     "parentId": "person_33",
     "orderIndex": 1,
