@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="60 30 880 640" style="background: transparent;">
+  <defs>
+    <g id="fav-pillar">
+      <polygon points="15,178 66,178 112,452 38,452" fill="#F4F5F6" />
+      <polygon points="19,183 62,183 106,447 42,447" fill="#B81D24" />
+    </g>
+    <g id="fav-base">
+      <path d="M 0,506 L 155,506 C 195,506 225,532 275,532 L 368,532 L 354,594 L 0,594 Z" fill="#F4F5F6" />
+      <path d="M 0,511 L 153,511 C 192,511 222,537 273,537 L 361,537 L 349,589 L 0,589 Z" fill="#B81D24" />
+    </g>
+  </defs>
+  <path d="M 342,502 L 658,502 C 700,502 732,528 784,528 L 882,528 L 864,600 L 136,600 L 118,528 L 216,528 C 268,528 300,502 342,502 Z" fill="#181A1C" />
+  <rect x="116" y="604" width="768" height="14" fill="#181A1C" />
+  <polygon points="96,622 256,622 224,660 66,660" fill="#181A1C" />
+  <polygon points="278,622 722,622 754,660 246,660" fill="#181A1C" />
+  <polygon points="744,622 904,622 934,660 776,660" fill="#181A1C" />
+  <use href="#fav-base" transform="translate(500,0)" />
+  <use href="#fav-base" transform="translate(500,0) scale(-1,1)" />
+  <circle cx="500" cy="550" r="18" fill="#F4F5F6" />
+  <circle cx="500" cy="550" r="12" fill="#B81D24" />
+  <polygon points="426,174 494,174 490,400 456,458 378,458" fill="#181A1C" />
+  <polygon points="574,174 506,174 510,400 544,458 622,458" fill="#181A1C" />
+  <polygon points="500,394 416,506 584,506" fill="#F4F5F6" />
+  <polygon points="500,406 433,499 567,499" fill="#B81D24" />
+  <use href="#fav-pillar" transform="translate(500,0)" />
+  <use href="#fav-pillar" transform="translate(500,0) scale(-1,1)" />
+  <polygon points="500,36 410,92 590,92" fill="#181A1C" />
+  <path d="M 416,86 L 584,86 L 584,106 L 606,118 L 606,154 L 574,176 L 426,176 L 394,154 L 394,118 L 416,106 Z" fill="#181A1C" />
+  <polygon points="436,84 564,84 560,112 500,124 440,112" fill="#B81D24" />
+</svg>

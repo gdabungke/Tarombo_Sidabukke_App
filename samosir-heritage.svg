@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FAF7F0"/>
+      <stop offset="100%" stop-color="#EDE6D6"/>
+    </linearGradient>
+    <linearGradient id="lakeGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B8D4C8"/>
+      <stop offset="100%" stop-color="#7BA693"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="800" height="450" fill="url(#skyGrad)"/>
+  <circle cx="545" cy="195" r="44" fill="#FDE68A" opacity="0.75"/>
+  <circle cx="545" cy="195" r="64" fill="#FDE68A" opacity="0.22"/>
+
+  <!-- Distant Samosir Hills -->
+  <path d="M0 245 Q130 190 260 225 T530 210 T800 180 L800 290 L0 290 Z" fill="#2D6A4F" opacity="0.45"/>
+  <path d="M360 250 Q520 175 680 215 L800 165 L800 295 L360 295 Z" fill="#1B4332" opacity="0.82"/>
+
+  <!-- Lake Toba -->
+  <rect x="0" y="275" width="800" height="90" fill="url(#lakeGrad)"/>
+  <path d="M475 292 H615 M500 306 H590 M515 320 H575" stroke="#FAF7F0" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- Foreground Land -->
+  <path d="M0 325 Q240 298 480 335 T800 315 L800 450 L0 450 Z" fill="#2D6A4F"/>
+  <path d="M0 350 Q280 325 560 362 T800 345 L800 450 L0 450 Z" fill="#1B4332"/>
+
+  <!-- Ruma Bolon Batak Toba -->
+  <g transform="translate(88, 92)">
+    <!-- Pillars / Tiang -->
+    <rect x="38" y="196" width="12" height="58" fill="#3D2B1F"/>
+    <rect x="86" y="196" width="12" height="58" fill="#3D2B1F"/>
+    <rect x="134" y="196" width="12" height="58" fill="#3D2B1F"/>
+    <rect x="182" y="196" width="12" height="58" fill="#3D2B1F"/>
+    <rect x="230" y="196" width="12" height="58" fill="#3D2B1F"/>
+    <rect x="26" y="218" width="228" height="8" rx="2" fill="#5C4033"/>
+
+    <!-- Body Wall & Gorga Band -->
+    <rect x="32" y="142" width="216" height="56" rx="2" fill="#E63946"/>
+    <rect x="32" y="150" width="216" height="12" fill="#FAF7F0"/>
+    <path d="M32 156 L44 150 L56 162 L68 150 L80 162 L92 150 L104 162 L116 150 L128 162 L140 150 L152 162 L164 150 L176 162 L188 150 L200 162 L212 150 L224 162 L236 150 L248 156" stroke="#1B4332" stroke-width="2.2" fill="none"/>
+    <rect x="32" y="182" width="216" height="14" fill="#18181B"/>
+    <path d="M38 189 H242" stroke="#D97706" stroke-width="2.5" stroke-dasharray="6 6"/>
+
+    <!-- Steep Saddle Roof (Atap Ruma Bolon) -->
+    <path d="M12 146 Q140 120 268 146 L234 10 Q140 82 46 38 Z" fill="#18181B"/>
+    <path d="M46 38 Q140 82 234 10 L222 142 L58 142 Z" fill="#27272A"/>
+
+    <!-- Front Gable Triangle (Bungulan & Gorga) -->
+    <polygon points="58,142 140,46 222,142" fill="#FAF7F0" stroke="#D97706" stroke-width="3"/>
+    <polygon points="74,136 140,60 206,136" fill="#E63946"/>
+    <polygon points="92,132 140,76 188,132" fill="#1B4332"/>
+    <circle cx="140" cy="112" r="11" fill="#D97706"/>
+    <circle cx="140" cy="112" r="5" fill="#FAF7F0"/>
+
+    <!-- Stairs (Tangga) -->
+    <line x1="126" y1="196" x2="112" y2="256" stroke="#D97706" stroke-width="4" stroke-linecap="round"/>
+    <line x1="154" y1="196" x2="140" y2="256" stroke="#D97706" stroke-width="4" stroke-linecap="round"/>
+    <line x1="122" y1="212" x2="150" y2="212" stroke="#FAF7F0" stroke-width="2.5"/>
+    <line x1="119" y1="228" x2="147" y2="228" stroke="#FAF7F0" stroke-width="2.5"/>
+    <line x1="116" y1="244" x2="144" y2="244" stroke="#FAF7F0" stroke-width="2.5"/>
+  </g>
+
+  <!-- Stone Tugu & Sarcophagus Monument -->
+  <g transform="translate(430, 232)">
+    <ellipse cx="64" cy="128" rx="74" ry="12" fill="#143326" opacity="0.5"/>
+    <rect x="12" y="106" width="104" height="20" rx="4" fill="#9E9A8E"/>
+    <rect x="24" y="62" width="80" height="46" rx="4" fill="#C4BFB2" stroke="#78716C" stroke-width="1.5"/>
+    <path d="M36 62 V28 Q64 4 92 28 V62 Z" fill="#D6D3C9" stroke="#78716C" stroke-width="1.5"/>
+    <!-- Carved Gorga Symbol -->
+    <circle cx="64" cy="36" r="12" fill="none" stroke="#1B4332" stroke-width="2.2"/>
+    <path d="M64 24 V48 M52 36 H76" stroke="#E63946" stroke-width="2"/>
+    <rect x="44" y="74" width="40" height="20" rx="2" fill="#A8A29E"/>
+  </g>
+</svg>
