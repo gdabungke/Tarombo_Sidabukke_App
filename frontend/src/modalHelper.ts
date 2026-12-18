@@ -3,7 +3,7 @@
  * Helper global pengendali Modal Detail Tokoh & Modal Tambah Anak.
  * Terintegrasi sinkron dengan semua mode tampilan (Tree, List, Gen, Table).
  */
-import { animateModalEntrance } from "./motion.js";
+import { animateModalEntrance, animateModalExit, animateSharedHeroTransition, bindSpringButtons, morphButtonState } from "./motion.js";
 import { t } from "./i18n.js";
 import { showToast } from "./toast.js";
 import { renderGenealogyTree } from "./treeRenderer.js";
@@ -67,6 +67,7 @@ async function renderDetailFamilyLinks(item: any) {
         if (chosen) openModalFromRenderer(chosen);
       });
     });
+    bindSpringButtons(box, ".ot-family-chip");
   } catch {
     // Abaikan jika gagal memuat relasi keluarga
   }
@@ -89,7 +90,7 @@ function restoreLastFocus() {
 /**
  * 1. BUKA MODAL DETAIL TOKOH
  */
-export function openModalFromRenderer(item: any) {
+export function openModalFromRenderer(item: any, sourceEl?: Element | null) {
   currentDetailItem = item;
   captureLastFocus();
   // Sembunyikan modal tambah anak jika sebelumnya aktif
@@ -191,7 +192,11 @@ export function openModalFromRenderer(item: any) {
   modal.style.display = "flex";
   modal.style.pointerEvents = "auto";
   modal.setAttribute("aria-hidden", "false");
-  animateModalEntrance(modal.querySelector(".modal-box-animated"));
+  const modalBox = modal.querySelector(".modal-box-animated");
+  animateModalEntrance(modalBox);
+  if (sourceEl) {
+    animateSharedHeroTransition(sourceEl, document.getElementById("detail-avatar") || modalBox);
+  }
   setTimeout(() => {
     (document.getElementById("btn-close-detail") || document.getElementById("btn-close-detail-x"))?.focus();
   }, 40);
@@ -295,15 +300,19 @@ export function closeActiveMemberModals(): boolean {
   const modalDetail = document.getElementById("modal-member-detail");
   const modalAdd = document.getElementById("modal-add-member");
   if (modalDetail?.classList.contains("show")) {
-    modalDetail.classList.remove("show");
-    modalDetail.style.display = "none";
-    modalDetail.setAttribute("aria-hidden", "true");
+    animateModalExit(modalDetail.querySelector(".modal-box-animated"), () => {
+      modalDetail.classList.remove("show");
+      modalDetail.style.display = "none";
+      modalDetail.setAttribute("aria-hidden", "true");
+    });
     closed = true;
   }
   if (modalAdd?.classList.contains("show")) {
-    modalAdd.classList.remove("show");
-    modalAdd.style.display = "none";
-    modalAdd.setAttribute("aria-hidden", "true");
+    animateModalExit(modalAdd.querySelector(".modal-box-animated"), () => {
+      modalAdd.classList.remove("show");
+      modalAdd.style.display = "none";
+      modalAdd.setAttribute("aria-hidden", "true");
+    });
     closed = true;
   }
   if (closed) restoreLastFocus();
@@ -322,12 +331,14 @@ export function initModals() {
 
   const closeDetail = () => {
     if (modalDetail) {
-      modalDetail.classList.remove("show");
-      modalDetail.style.display = "none";
-      modalDetail.setAttribute("aria-hidden", "true");
-      if (formEdit) formEdit.style.display = "none";
-      if (viewMode) viewMode.style.display = "block";
-      restoreLastFocus();
+      animateModalExit(modalDetail.querySelector(".modal-box-animated"), () => {
+        modalDetail.classList.remove("show");
+        modalDetail.style.display = "none";
+        modalDetail.setAttribute("aria-hidden", "true");
+        if (formEdit) formEdit.style.display = "none";
+        if (viewMode) viewMode.style.display = "block";
+        restoreLastFocus();
+      });
     }
   };
 
@@ -405,10 +416,12 @@ export function initModals() {
 
   const closeAddModal = () => {
     if (modalAdd) {
-      modalAdd.classList.remove("show");
-      modalAdd.style.display = "none";
-      modalAdd.setAttribute("aria-hidden", "true");
-      restoreLastFocus();
+      animateModalExit(modalAdd.querySelector(".modal-box-animated"), () => {
+        modalAdd.classList.remove("show");
+        modalAdd.style.display = "none";
+        modalAdd.setAttribute("aria-hidden", "true");
+        restoreLastFocus();
+      });
     }
   };
 
@@ -456,7 +469,7 @@ export function initModals() {
     const role = (localStorage.getItem("role") || "").toUpperCase();
     const username = localStorage.getItem("username") || "Ruas Pomparan";
     const isAdmin = role.includes("ADMIN");
-    if (submitBtn) submitBtn.disabled = true;
+    morphButtonState(submitBtn, "loading");
 
     const saveLocalProposal = (toastMsg: string, toastType: "success" | "info" = "info") => {
       const existing = readJsonArrayStorage("tarombo_pending_proposals");
@@ -500,7 +513,7 @@ export function initModals() {
 
       if (!authHeaders.Authorization) {
         saveLocalProposal("Disimpan di antrean lokal Admin (Mode Offline).", "info");
-        if (submitBtn) submitBtn.disabled = false;
+        morphButtonState(submitBtn, "idle");
         return;
       }
 
@@ -522,23 +535,27 @@ export function initModals() {
         const data = await res.json().catch(() => ({}));
         if (!res.ok) {
           showToast(data.message || "Gagal mengirim usulan keturunan baru.", "error");
+          morphButtonState(submitBtn, "idle");
           return;
         }
         window.dispatchEvent(new CustomEvent("tarombo:proposals-updated"));
         showToast("Pangidoan nunga ditongos! Paimahon verifikasi sian Admin.", "success");
+        morphButtonState(submitBtn, "success");
         formAdd.reset();
-        closeAddModal();
+        setTimeout(() => {
+          morphButtonState(submitBtn, "idle");
+          closeAddModal();
+        }, 380);
       } catch {
         saveLocalProposal("Server tidak terjangkau. Usulan disimpan di antrean lokal Admin.", "info");
-      } finally {
-        if (submitBtn) submitBtn.disabled = false;
+        morphButtonState(submitBtn, "idle");
       }
       return;
     }
 
     if (!authHeaders.Authorization) {
       saveLocalProposal("Mode Offline: penambahan tokoh disimpan di antrean lokal.", "info");
-      if (submitBtn) submitBtn.disabled = false;
+      morphButtonState(submitBtn, "idle");
       return;
     }
 
@@ -567,8 +584,12 @@ export function initModals() {
         invalidateTreeCache();
         window.dispatchEvent(new CustomEvent("tarombo:tree-updated"));
         showToast("Horas! Anggota berhasil ditambahkan & data tersinkronisasi.", "success");
+        morphButtonState(submitBtn, "success");
         formAdd.reset();
-        closeAddModal();
+        setTimeout(() => {
+          morphButtonState(submitBtn, "idle");
+          closeAddModal();
+        }, 380);
 
         const branchVal = (document.getElementById("master-branch-filter") as HTMLSelectElement)?.value || "";
         const maxGenRaw = parseInt((document.getElementById("master-gen-filter") as HTMLSelectElement)?.value || "0", 10);
@@ -587,11 +608,11 @@ export function initModals() {
         }
       } else {
         showToast(data.message || "Gagal menambahkan pomparan baru.", "error");
+        morphButtonState(submitBtn, "idle");
       }
     } catch {
       saveLocalProposal("Disimpan di antrean lokal Admin (Mode Offline).", "info");
-    } finally {
-      if (submitBtn) submitBtn.disabled = false;
+      morphButtonState(submitBtn, "idle");
     }
   });
 }

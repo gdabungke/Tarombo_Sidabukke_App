@@ -8,7 +8,7 @@
  */
 import "./styles/main.css";
 import "./styles/dabukke.css";
-import { gsap, animateModalEntrance, prefersReducedMotion } from "./motion.js";
+import { gsap, animateModalEntrance, animateRollingNumber, bindSpringButtons, prefersReducedMotion } from "./motion.js";
 import { applyLanguageTranslations, t, type AppLang } from "./i18n.js";
 import { mountOverthinkerShell } from "./appShell.js";
 import { mountTuguTaromboMotion } from "./components/TuguTaromboMotion.js";
@@ -106,6 +106,7 @@ const breadcrumbLabels: Record<AppLang, Record<string, string>> = {
 document.addEventListener("DOMContentLoaded", () => {
   mountOverthinkerShell();
   initModals();
+  bindSpringButtons(document);
 
   mountTuguTaromboMotion("ot-tugu-header-slot", {
     width: "100%",
@@ -2757,23 +2758,7 @@ async function loadDashboardData(isLoggedIn = false) {
   if (!isLoggedIn) return;
 
   const animateKpiValue = (el: HTMLElement | null, target: number) => {
-    if (!el) return;
-    (el as any)._kpiTween?.kill?.();
-    el.classList.remove("ot-skeleton");
-    el.removeAttribute("aria-busy");
-    if (prefersReducedMotion()) {
-      el.innerText = `${target}`;
-      return;
-    }
-    const obj = { val: 0 };
-    (el as any)._kpiTween = gsap.to(obj, {
-      val: target,
-      duration: 0.65,
-      ease: "power2.out",
-      onUpdate: () => {
-        el.innerText = `${Math.round(obj.val)}`;
-      }
-    });
+    animateRollingNumber(el, target);
   };
 
   const applyStats = (totalMembers: number, totalGenerations: number, totalClaims: number, b1: number, b2: number, b3: number, genCounts?: Record<number, number>) => {

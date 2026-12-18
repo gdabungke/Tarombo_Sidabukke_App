@@ -4,7 +4,7 @@
  * Overthinker Web UI Architect: Kartu seragam, Aksara Batak, & branch accent
  */
 import gsap from "gsap";
-import { prefersReducedMotion } from "./motion.js";
+import { bindSpringButtons, captureLayoutPositions, playLayoutFlip, prefersReducedMotion } from "./motion.js";
 import { escapeHtml, findBranchNodeRecursive, fetchGenealogyTreeData, fuzzyBatakMatch, pruneByMaxGen } from "./config.js";
 import { openModalFromRenderer, openAddChildModalFromRenderer } from "./modalHelper.js";
 import { t } from "./i18n.js";
@@ -180,6 +180,7 @@ export async function renderByGeneration(
     const genEmptyCard = container.querySelector("#ot-gen-empty") as HTMLElement | null;
 
     const applyGenFilter = () => {
+      const prevRects = captureLayoutPositions(container, ".gen-member-card");
       const q = ((container.querySelector("#ot-gen-search-input") as HTMLInputElement)?.value || "").trim().toLowerCase();
       const statusVal = (container.querySelector("#ot-gen-status-filter") as HTMLSelectElement)?.value || "all";
       let totalVisible = 0;
@@ -217,6 +218,7 @@ export async function renderByGeneration(
 
       if (genCountBadge) genCountBadge.textContent = `${totalVisible} / ${genCards.length} Tokoh`;
       if (genEmptyCard) genEmptyCard.style.display = totalVisible === 0 ? "flex" : "none";
+      playLayoutFlip(prevRects);
     };
 
     applyGenFilter();
@@ -271,12 +273,13 @@ export async function renderByGeneration(
           scale: 0.96,
           opacity: 0,
           duration: 0.34,
-          stagger: 0.02,
+          stagger: 0.04,
           ease: "power2.out",
           clearProps: "transform,opacity"
         });
       }
     }
+    bindSpringButtons(container);
 
     const openGenCardModal = (el: Element) => {
       const item = {
@@ -289,7 +292,7 @@ export async function renderByGeneration(
         originVillage: el.getAttribute("data-origin"),
         notes: el.getAttribute("data-notes"),
       };
-      openModalFromRenderer(item);
+      openModalFromRenderer(item, el);
     };
 
     container.querySelectorAll(".gen-member-card").forEach((el) => {
